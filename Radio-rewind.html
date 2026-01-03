@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Radio Rewind - Scrapbook</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: "Montserrat", Arial, sans-serif;
+            background: linear-gradient(135deg, #fdf8f0 0%, #f5f2ed 100%);
+            color: #333;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            align-items: center;
+            background: #1a2039;
+            padding: 0 40px;
+            height: 64px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #ffffff;
+            text-decoration: none;
+        }
+        .back-scrapbook {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+        .back-scrapbook:hover { background: rgba(0,0,0,0.2); }
+        .nav-menu { margin-left: auto; }
+
+        /* PAGE HEADER */
+        .page-header {
+            text-align: center;
+            padding: 50px 20px 40px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-header::before {
+            content: '📻';
+            position: absolute;
+            font-size: 7rem;
+            top: -40px;
+            right: -40px;
+            opacity: 0.12;
+        }
+        .page-title {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+        .page-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        /* MAIN LAYOUT */
+        .layout {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px 60px;
+            display: grid;
+            grid-template-columns: minmax(0, 3fr) minmax(260px, 1fr);
+            gap: 32px;
+        }
+        @media (max-width: 950px) {
+            .layout { grid-template-columns: 1fr; }
+        }
+
+        /* RADIO GRID - 24 CARDS */
+        .radio-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+        .radio-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            justify-content: center;
+        }
+        .radio-card {
+            flex: 0 0 230px;
+            max-width: 240px;
+            background: linear-gradient(145deg, #fdfdfd 0%, #f9f7f4 100%);
+            border-radius: 18px;
+            padding: 18px 16px 16px;
+            box-shadow:
+                0 10px 24px rgba(0,0,0,0.12),
+                0 3px 10px rgba(16,185,129,0.15),
+                inset 0 1px 0 rgba(255,255,255,0.9);
+            border: 2px solid transparent;
+            cursor: pointer;
+            position: relative;
+            transform: rotate(var(--r, -1.8deg));
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .radio-card:nth-child(4n+1) { --r: -1.2deg; }
+        .radio-card:nth-child(4n+2) { --r: 1.4deg; }
+        .radio-card:nth-child(4n+3) { --r: -2.3deg; }
+        .radio-card:nth-child(4n+4) { --r: 2deg; }
+        .radio-card:hover {
+            transform: translateY(-8px) rotate(0deg) scale(1.03);
+            box-shadow:
+                0 22px 40px rgba(0,0,0,0.2),
+                0 8px 20px rgba(16,185,129,0.3);
+            border-color: rgba(16,185,129,0.5);
+        }
+        
+        /* FIXED: Match race flags image size and click behavior */
+        .radio-photo {
+            width: 100%;
+            height: 150px; /* Matches flag-icon size */
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border: 3px solid #fff;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+            cursor: pointer;
+            transition: transform 0.25s ease, filter 0.25s ease;
+        }
+        .radio-photo:hover {
+            transform: scale(1.05);
+            filter: brightness(0.9);
+        }
+        
+        .radio-title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #10b981;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+        .radio-text {
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.55;
+            font-style: italic;
+        }
+        .tape {
+            position: absolute;
+            top: -8px;
+            left: 24px;
+            width: 52px;
+            height: 15px;
+            background: linear-gradient(45deg, #d1fae5, #a7f3d0);
+            border-radius: 6px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+            transform: rotate(-6deg);
+        }
+        .tape-right {
+            left: auto;
+            right: 24px;
+            transform: rotate(6deg);
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            background: #fff;
+            border-radius: 18px;
+            padding: 20px 18px 22px;
+            box-shadow:
+                0 12px 30px rgba(0,0,0,0.12),
+                inset 0 1px 0 rgba(255,255,255,0.9);
+            border: 2px solid rgba(0,0,0,0.04);
+            position: sticky;
+            top: 80px;
+            align-self: start;
+        }
+        .sidebar-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #10b981;
+            margin-bottom: 10px;
+        }
+        .sidebar-section {
+            margin-bottom: 18px;
+        }
+        .sidebar-section h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: #333;
+        }
+        .sidebar-section p {
+            font-size: 0.88rem;
+            color: #555;
+            line-height: 1.5;
+        }
+        .sidebar-list {
+            list-style: none;
+            margin-top: 6px;
+        }
+        .sidebar-list li {
+            font-size: 0.88rem;
+            margin-bottom: 4px;
+            padding-left: 10px;
+            position: relative;
+        }
+        .sidebar-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-size: 0.8rem;
+        }
+
+        /* FIXED: Modal exactly like Race Flags page */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+        }
+        .modal.open { display: flex; }
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+            text-align: center;
+        }
+        .modal-content img {
+            max-width: 100%;
+            max-height: 80vh;
+            display: block;
+            border-radius: 10px;
+            margin: 0 auto;
+        }
+        .modal-close {
+            position: absolute;
+            top: -32px;
+            right: 0;
+            color: #ffffff;
+            font-size: 1.2rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .modal-caption {
+            margin-top: 8px;
+            color: #fff;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            .radio-card { flex: 0 0 100%; max-width: 320px; }
+            .navbar { padding: 0 15px; }
+            .logo-section { gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo-section">
+            <a href="index.html" class="logo">F1 Guide</a>
+            <a href="scrapbook.html" class="back-scrapbook">← Back to Scrapbook</a>
+        </div>
+        <div class="nav-menu"></div>
+    </nav>
+
+    <!-- HEADER -->
+    <header class="page-header">
+        <h1 class="page-title">Radio Rewind</h1>
+        <p class="page-subtitle">Iconic team radio moments that became F1 legend</p>
+    </header>
+
+    <!-- MAIN LAYOUT -->
+    <main class="layout">
+        <!-- LEFT: RADIO GRID - 24 CARDS -->
+        <section class="radio-grid">
+            <!-- ROW 1 -->
+            <div class="radio-row">
+                <article class="radio-card">
+                    <div class="tape"></div>
+                    <img src="https://www.iefimerida.gr/sites/default/files/2022-10/hamilton-lewis-hammer-time.jpg" alt="It's hammertime! - Lewis Hamilton, Brazil 2021" class="radio-photo">
+                    <div class="radio-title">Hammertime</div>
+                    <p class="radio-text">"It's hammertime!" - Lewis Hamilton</p>
+                </article>
+                <article class="radio-card">
+                    <div class="tape tape-right"></div>
+                    <img src="https://d2n9h2wits23hf.cloudfront.net/image/v1/static/6057949432001/2f783e5c-63f0-4b3c-907e-6887c32275cf/22e26bad-e80b-4de7-b4f3-00c1b006df61/864x486/match/image.jpg" alt="Just leave me alone, I know what to do - Kimi Raikkonen, USA 2005" class="radio-photo">
+                    <div class="radio-title">Leave Me Alone</div>
+                    <p class="radio-text">"Just leave me alone, I know what to do" - Kimi</p>
+                </article>
+                <article class="radio-card">
+                    <div class="tape"></div>
+                    <img src="Multi 21.png" alt="Multi 21 mate! - Christian Horner to Vettel, Malaysia 2013" class="radio-photo">
+                    <div class="radio-title">Multi 21</div>
+                    <p class="radio-text">"Multi 21 Vettel!" - Team orders drama</p>
+                </article>
+                <article class="radio-card">
+                    <div class="tape tape-right"></div>
+                    <img src="Max Verstappen world champion.png" alt="Your the World Champion - Gianpiero Lambiase, Abu Dhabi 2021" class="radio-photo">
+                    <div class="radio-title">1st World Title</div>
+                    <p class="radio-text">"Your the World Champion!" - Gianpiero Lambiase</p>
+                </article>
+            </div>
+
+            <!-- ROW 2 -->
+            <div class="radio-row">
+                <article class="radio-card">
+                    <div class="tape"></div>
+                    <img src="https://imgresizer.eurosport.com/unsafe/1200x0/filters:format(png)/origin-imgresizer.eurosport.com/2025/03/16/image-238143c2-408c-4ac2-83e4-96dff7e99bc6-85-2560-1440.png" alt="Lets add that to the words of wisdom - Charles Leclerc, 2025" class="radio-photo">
+                    <div class="radio-title">Charles Leclerc Vs. Race Engineer</div>
+                    <p class="radio-text">"Lets add that to the words of wisdom" - Charles Leclerc</p>
+                </article>
+                <article class="radio-card">
+                    <div class="tape tape-right"></div>
+                    <img src="Fernando.png" alt="I will disconnect the radio, Singapore 2025" class="radio-photo">
+                    <div class="radio-title">Disconnected</div>
+                    <p class="radio-text">"I will disconnect the radio" - Fernando Alonso</p>
+                </article>
+                <article class="radio-card">
+                    <div class="tape"></div>
+                    <img src="https://images.ctfassets.net/1fvlg6xqnm65/5q5SOI9WlLx04pKGvJKaMP/89e3e3552c2a5886747840b6106a34ed/Radio-Quiz-MAIN.jpg?w=1273&q=75&fm=webp" alt="Yabba Dabba Doo! - George Russell5, Austria 2024" class="radio-photo">
+                    <div class="radio-title">Iconic Celebration</div>
+                    <p class="radio-text">"Yabba Dabba Doo!" - George Russell</p>
+                </article>
+                <article class="radio-card">
+                    <div class="tape tape-right"></div>
+                    <img src="I am stupid.png" alt="I am stupid - Charles Leclerc, Azerbaijan 2019" class="radio-photo">
+                    <div class="radio-title">Another wall</div>
+                    <p class="radio-text">"I am stupid"- Charles Leclerc</p>
+                </article>
+            </div>
+
+            <!-- ROW 3 -->
+            <div class="radio-row">
+                <article class="radio-card">
+                    <div class="tape"></div>
+                    <img src="https://i.ytimg.com/vi/mGkrbzJZCoE/maxresdefault.jpg" alt="Smooth Operator - Carlos Sainz, 2019" class="radio-photo">
+                    <div class="radio-title">Smooth Operator</div>
+                    <p class="radio-text">"Smoooth Operatooooooorrr." - Carlos Sainz</p>
+                </article>
+                <article class="radio-card">
+                    <div class="tape tape-right"></div>
+                    <img src="It's friday.png" alt="It's Friday then it's Saturday, Sunday what? - Lando Norris, Bahrain 202" class="radio-photo">
+                    <div class="radio-title">Singing on the radio</div>
+                    <p class="radio-text">"It's Friday then it's Saturday, Sunday what?" - Lando Norris</p>
+                </article>
+                <article class="radio-card">
+                    <div class="tape"></div>
+                    <img src="Lance wins.png" alt="YEESS BOYS!! - Lance Stroll, Turkey 2020" class="radio-photo">
+                    <div class="radio-title">Lance wins</div>
+                    <p class="radio-text">"YEESS BOYS!!" - Lance Stroll</p>
+                </article>
+                <article class="radio-card">
+                    <div class="tape tape-right"></div>
+                    <img src="Seb.png" alt="Honestly what are we doing racing or Ping Pong? - Sebastian Vettel" class="radio-photo">
+                    <div class="radio-title">Seb x Ping Pong</div>
+                    <p class="radio-text">"Honestly what are we doing racing or Ping Pong?" -Sebastian Vettel</p>
+                </article>
+            </div>
+
+            <!-- ROW 4 -->
+            <div class="radio-row">
+                <article class="radio-card">
+                    <div class="tape"></div>
+                    <img src="Kimi V penalty.png" alt="FOR WHAT?! - Kimi Raikkonen" class="radio-photo">
+                    <div class="radio-title"> Raikkonen Vs. Penalty </div>
+                    <p class="radio-text">"FOR WHAT?!" - Kimi Raikkonen</p>
+                </article>
+                <article class="radio-card">
+                    <div class="tape tape-right"></div>
+                    <img src="https://d2n9h2wits23hf.cloudfront.net/image/v1/static/6057949432001/b5e28b91-6597-4ad0-ad9e-06552ba8e548/1a35dab7-0ce6-4913-9c0c-07eff52650d3/864x486/match/image.jpg" alt="That wasn't very team like but sure - Oscar Piastri, 2025" class="radio-photo">
+                    <div class="radio-title">Calm crashout</div>
+                    <p class="radio-text">"That wasn't very team like but sure" - Oscar Piastri</p>
+                </article>
+                <article class="radio-card">
+                    <div class="tape"></div>
+                    <img src="Perez 2019.png" alt="He's not too clever this guy - Sergio Perez, 2019" class="radio-photo">
+                    <div class="radio-title">Perez Vs. Haas</div>
+                    <p class="radio-text">"He's not too clever this guy" - Sergio Perez</p>
+                </article>
+                <article class="radio-card">
+                    <div class="tape tape-right"></div>
+                    <img src="Broken.png" alt="This is absurd! - Lando Norris, 2019" class="radio-photo">
+                    <div class="radio-title">Lando frustration</div>
+                    <p class="radio-text">"It's Broken!" - Lando Norris</p>
+                </article>
+            </div>
+
+            <!-- ROW 5 -->
+            <div class="radio-row">
+                <article class="radio-card">
+                    <div class="tape"></div>
+                    <img src="Zhou.png" alt="I need new pants after that - Zhou Guanyu" class="radio-photo">
+                    <div class="radio-title">A little scare</div>
+                    <p class="radio-text">"I need new pants after that" - Zhou Guanyu</p>
+                </article>
+                <article class="radio-card">
+                    <div class="tape tape-right"></div>
+                    <img src="Robert Kubica.png" alt="I don't understand nothing by radio - Robert Kubica, 2006" class="radio-photo">
+                    <div class="radio-title">Radio confusion</div>
+                    <p class="radio-text">"I don't understand nothing by radio" - Robert Kubica</p>
+                </article>
+                <article class="radio-card">
+                    <div class="tape"></div>
+                    <img src="Did we win.png" alt="DID WE WIN THE RACE?!~ - Pierre Gasly" class="radio-photo">
+                    <div class="radio-title">Race win</div>
+                    <p class="radio-text">"DID WE WIN THE RACE?!" - Pierre Gasly</p>
+                </article>
+                <article class="radio-card">
+                    <div class="tape tape-right"></div>
+                    <img src="Cheers.png" alt="Cheers boys - Daniel Ricciardo" class="radio-photo">
+                    <div class="radio-title">Celebration</div>
+                    <p class="radio-text">"Cheers boys" - Daniel Ricciardo</p>
+                </article>
+            </div>
+
+            <!-- ROW 6 -->
+            <div class="radio-row">
+                <article class="radio-card">
+                    <div class="tape"></div>
+                    <img src="Mad max.png" alt="What an idiot - Max Verstappen, 2018" class="radio-photo">
+                    <div class="radio-title">Mad Max</div>
+                    <p class="radio-text">"What an idiot" - Max Verstappen</p>
+                </article>
+                <article class="radio-card">
+                    <div class="tape tape-right"></div>
+                    <img src="World title.png" alt="That's for all the kids out there - Lewis Hamilton, 2020" class="radio-photo">
+                    <div class="radio-title">7th World Title</div>
+                    <p class="radio-text">"That's for all the kids out there" - Lewis Hamilton</p>
+                </article>
+                <article class="radio-card">
+                    <div class="tape"></div>
+                    <img src="Feliz.png" alt="Felicidades or Feliz Navidad - Sebastian Vettel" class="radio-photo">
+                    <div class="radio-title">Congrats to Checo</div>
+                    <p class="radio-text">"Felicidades or Feliz Navidad" - Sebastian Vettel</p>
+                </article>
+                <article class="radio-card">
+                    <div class="tape tape-right"></div>
+                    <img src="In monaco.png" alt="I'M IN MONACO! - Nikita Mazepin" class="radio-photo">
+                    <div class="radio-title">Radio rage</div>
+                    <p class="radio-text">"I'M IN MONACO!" - Nikita Mazepin</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- RIGHT: SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-title">About This Page</div>
+                <p>Team radio gold - the unfiltered moments that become instant F1 legend and internet memes.</p>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Radio Classics</h4>
+                <ul class="sidebar-list">
+                    <li>Hammertime! (Hamilton Brazil)</li>
+                    <li>Leave me alone (Kimi USA)</li>
+                    <li>Multi 21 (Vettel Malaysia)</li>
+                    <li>1st World Title (Verstappen Abu Dhabi)</li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Must-Hear Moments</h4>
+                <ul class="sidebar-list">
+                    <li>Driver completely loses it on team radio</li>
+                    <li>Hear a rookie driver's first podium call</li>
+                    <li>"Box box box!" triple pitstop frenzy</li>
+                    <li>A race-winning team radio moment</li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Pro Tips</h4>
+                <p>Listen on F1TV for full radio. Screenshot best lines instantly. Save race director channel too!</p>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Radio Fact</h4>
+                <p>Some iconic calls get repeated by fans for entire seasons!</p>
+            </div>
+        </aside>
+    </main>
+
+    <!-- FIXED: Modal exactly like Race Flags page -->
+    <div class="modal" id="imageModal">
+        <div class="modal-content">
+            <span class="modal-close" id="modalClose">&times;</span>
+            <img src="" alt="Full view" id="modalImg">
+            <div id="modalCaption" class="modal-caption"></div>
+        </div>
+    </div>
+
+    <script>
+        // FIXED: Exact Race Flags modal behavior
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImg');
+        const modalCaption = document.getElementById('modalCaption');
+        const modalClose = document.getElementById('modalClose');
+
+        // Click any radio-photo to open modal (like race flags)
+        document.querySelectorAll('.radio-photo').forEach(img => {
+            img.addEventListener('click', () => {
+                modalImg.src = img.src;
+                modalCaption.textContent = img.alt;
+                modal.classList.add('open');
+            });
+        });
+
+        modalClose.addEventListener('click', () => {
+            modal.classList.remove('open');
+            modalImg.src = '';
+            modalCaption.textContent = '';
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('open');
+                modalImg.src = '';
+                modalCaption.textContent = '';
+            }
+        });
+    </script>
+</body>
+</html>

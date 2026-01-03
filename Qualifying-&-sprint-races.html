@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Qualifying & Sprint Races</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Montserrat", Arial, sans-serif;
+      background: #ffffffff;
+      color: #111111;
+      line-height: 1.6;
+    }
+
+    /* NAVBAR (same as other pages) */
+    .navbar {
+      display: flex;
+      align-items: center;
+      background: #1a2039;
+      padding: 0 15px;
+      height: 52px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 35px;
+    }
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: #fff;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      padding: 4px;
+      margin-left: auto;
+    }
+    .hamburger span {
+      width: 22px;
+      height: 2.5px;
+      background: #fff;
+      margin: 2.5px 0;
+      transition: 0.3s;
+      border-radius: 2px;
+    }
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .nav-item {
+      position: relative;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .nav-link {
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 10px;
+      border-radius: 6px;
+      transition: background 0.22s;
+    }
+    .nav-link:hover {
+      background: #1a2039;
+    }
+    .dropdown {
+      display: none;
+      position: absolute;
+      left: 0;
+      top: 100%;
+      min-width: 150px;
+      max-height: 60vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 0 0 10px 10px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.18);
+      padding: 4px 0;
+    }
+    .nav-item:hover .dropdown,
+    .nav-item:focus-within .dropdown {
+      display: block;
+    }
+    .dropdown-link {
+      display: block;
+      color: #000000;
+      padding: 5px 12px;
+      text-decoration: none;
+      font-size: 0.88em;
+      transition: background 0.15s;
+    }
+    .dropdown-link:hover {
+      background: #f2f2f2;
+      color: #e21b3c;
+    }
+    .nav-item:last-child .dropdown {
+      left: auto;
+      right: 0;
+      top: 100% !important;
+      border-radius: 0 0 10px 10px !important;
+    }
+
+    @media (max-width: 900px) {
+      .hamburger { display: flex; }
+      .nav-menu {
+        position: fixed;
+        top: 52px;
+        left: 0;
+        width: 100vw;
+        height: calc(100vh - 52px);
+        background: rgba(10,15,26,0.95);
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 0;
+        padding: 20px 0;
+        transform: translateY(-100%);
+        transition: transform 0.3s ease;
+        z-index: 1001;
+      }
+      .nav-menu.active { transform: translateY(0); }
+      .nav-item { width: 90%; text-align: center; }
+      .nav-link { display: block; padding: 15px; font-size: 1.1rem; }
+      .dropdown {
+        position: static;
+        width: 100%;
+        max-height: none;
+        background: #ffffff;
+        box-shadow: none;
+        border-radius: 0;
+      }
+      .dropdown-link {
+        color: #000000;
+      }
+      .navbar {
+        padding: 0 12px;
+      }
+    }
+
+    /* ===== PAGE LAYOUT ===== */
+    .wrapper {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 26px 16px 60px;
+    }
+
+    /* Title styled to match Race Formats page */
+    .page-header {
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    .page-header h1 {
+      font-size: 2.3rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .page-header p {
+      font-size: 1rem;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .resource-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.83rem;
+    }
+    .resource-links a {
+      color: #e21b3c;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid #e3a5b2;
+      background: #fff;
+    }
+    .resource-links a:hover {
+      background: #ffe8ed;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.3fr);
+      gap: 20px;
+      align-items: flex-start;
+    }
+    @media (max-width: 900px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Left column cards */
+    .text-block {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 14px 16px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      border: 1px solid #e0e1ec;
+    }
+    .text-block h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .text-block h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin: 10px 0 4px;
+    }
+    .text-block p {
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    .q-structure {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 900px) {
+      .q-structure {
+        grid-template-columns: 1fr;
+      }
+    }
+    .q-box {
+      background: #f7f7fb;
+      border-radius: 10px;
+      padding: 8px 9px;
+      border-left: 3px solid #e21b3c;
+    }
+    .q-box strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .simple-list {
+      list-style: none;
+      margin-top: 6px;
+      font-size: 0.9rem;
+    }
+    .simple-list li {
+      margin-bottom: 5px;
+    }
+
+    .side-note {
+      margin-top: 8px;
+      padding: 7px 9px;
+      background: #fdf4f6;
+      border-radius: 9px;
+      border-left: 3px solid #e21b3c;
+      font-size: 0.88rem;
+    }
+
+    .mini-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+    }
+    @media (max-width: 700px) {
+      .mini-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+    .mini-tile {
+      background: #f7f7fb;
+      border-radius: 10px;
+      padding: 8px 9px;
+      font-size: 0.9rem;
+    }
+    .mini-tile strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Right column: image stack */
+    .image-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .image-card {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.10);
+      overflow: hidden;
+      border: 1px solid #e0e1ec;
+    }
+    .image-top {
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .image-top img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+    .image-top:hover img {
+      transform: scale(1.05);
+      filter: brightness(0.9);
+    }
+    .image-tag {
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      background: rgba(0,0,0,0.75);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .image-caption-bar {
+      padding: 7px 11px 9px;
+      font-size: 0.84rem;
+      background: #f7f7fb;
+      border-top: 1px solid #e2e2ee;
+    }
+
+    /* Modal for zoom images */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+    }
+    .modal.open { display: flex; }
+    .modal-content {
+      max-width: 90%;
+      max-height: 90%;
+      position: relative;
+      text-align: center;
+    }
+    .modal-content img {
+      max-width: 100%;
+      max-height: 80vh;
+      display: block;
+      border-radius: 10px;
+      margin: 0 auto;
+    }
+    .modal-close {
+      position: absolute;
+      top: -32px;
+      right: 0;
+      color: #ffffff;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .modal-caption {
+      margin-top: 8px;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">F1 Guide</a>
+    <div class="nav-menu" id="navMenu">
+      <div class="nav-item">
+        <a href="#" class="nav-link">About F1</a>
+        <div class="dropdown">
+          <a href="what-is-formula1.html" class="dropdown-link">What is Formula 1</a>
+          <a href="History-of-F1.html" class="dropdown-link">History of F1</a>
+          <a href="F1-glossary.html" class="dropdown-link">F1 Glossary</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#" class="nav-link">Teams And Drivers</a>
+        <div class="dropdown">
+          <a href="2025-constructors.html" class="dropdown-link">2025 Constructors Championship</a>
+          <a href="Current-drivers.html" class="dropdown-link">Current Drivers</a>
+          <a href="Notable-past-drivers.html" class="dropdown-link">Notable Past Drivers</a>
+          <a href="Driver-academies.html" class="dropdown-link">Driver Academies</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#" class="nav-link">Cars and Technology</a>
+        <div class="dropdown">
+          <a href="Car-designs-and-innovations.html" class="dropdown-link">Car Design and Innovations</a>
+          <a href="Power-units-and-aerodynamics.html" class="dropdown-link">Power Units & Aerodynamics</a>
+          <a href="Technical-rules.html" class="dropdown-link">Technical Rules</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#" class="nav-link">Tires</a>
+        <div class="dropdown">
+          <a href="Tire-types-and-compounds.html" class="dropdown-link">Tire Types and Compounds</a>
+          <a href="Tire-rules-and-allocations.html" class="dropdown-link">Tire Rules and Allocations</a>
+          <a href="Tire-strategy.html" class="dropdown-link">Tire Strategy</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#" class="nav-link">Race and Circuits</a>
+        <div class="dropdown">
+          <a href="Race-calender.html" class="dropdown-link">Race Calendar</a>
+          <a href="GP-circuits.html" class="dropdown-link">GP Circuits</a>
+          <a href="Notable-races-and-moments.html" class="dropdown-link">Notable Races and Moments</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#" class="nav-link">How F1 Works</a>
+        <div class="dropdown">
+          <a href="Race-formats-and-scoring.html" class="dropdown-link">Race Formats and Scoring</a>
+          <a href="Qualifying-&-sprint-races.html" class="dropdown-link">Qualifying & Sprint Races</a>
+          <a href="Race-flags-and-signals.html" class="dropdown-link">Race Flags and Signals</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#" class="nav-link">Fan Zone</a>
+        <div class="dropdown">
+          <a href="How-to-watch-and-attend.html" class="dropdown-link">How to Watch and Attend</a>
+          <a href="Fan-clubs-and-experiences.html" class="dropdown-link">Fan Clubs and Experiences</a>
+          <a href="Trivia-and-fun-facts.html" class="dropdown-link">Trivia and Fun Facts</a>
+          <a href="Scrapbook.html" class="dropdown-link">Scrapbook</a>
+        </div>
+      </div>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <main class="wrapper">
+    <!-- SIMPLE TITLE (no gradient) -->
+    <header class="simple-header">
+      <h1>Qualifying & Sprint Races</h1>
+      <p>
+        Learn how the 2026 qualifying system works with 22 cars and how Sprint races change the path to pole position and the Sunday starting grid.
+      </p>
+    </header>
+
+    <div class="content-grid">
+      <!-- LEFT COLUMN: TEXT SECTIONS -->
+      <div>
+        <!-- Qualifying format -->
+        <section class="text-block">
+          <h2>Revised Qualifying Format for 2026</h2>
+          <p>
+            Cadillac’s arrival as an 11th team expands the grid to 22 cars, so Formula 1 has reshaped qualifying into three busy knockout rounds.
+          </p>
+          <div class="q-structure">
+            <div class="q-box">
+              <strong>Q1 – 22 drivers</strong>
+              All cars take part, and the 6 slowest drivers are eliminated at the end of the session. 16 progress to Q2.
+            </div>
+            <div class="q-box">
+              <strong>Q2 – 16 drivers</strong>
+              The remaining 16 fight again; another 6 are knocked out, leaving the top 10 to reach Q3.
+            </div>
+            <div class="q-box">
+              <strong>Q3 – 10 drivers</strong>
+              The final 10 battle over the front five rows of the grid, including pole position.
+            </div>
+          </div>
+          <div class="side-note">
+            This structure goes back toward a 2016‑style format but is tuned for a bigger field, making each round more crowded and more intense.
+          </div>
+        </section>
+
+        <!-- How grid positions work -->
+        <section class="text-block">
+          <h2>How Grid Positions Are Decided</h2>
+          <p>
+            The times set in each qualifying session decide where drivers line up, with the fastest laps always rewarded, then penalties applied if needed.
+          </p>
+          <ul class="simple-list">
+            <li><strong>Pole position:</strong> Fastest lap in Q3 starts P1 on the grid.</li>
+            <li><strong>Top 10:</strong> Positions 2–10 are ordered by the remaining Q3 lap times.</li>
+            <li><strong>Q2 exits:</strong> The 6 drivers knocked out in Q2 fill the next 6 places based on their Q2 times.</li>
+            <li><strong>Q1 exits:</strong> The 6 slowest in Q1 occupy the final six spots, ordered by Q1 times.</li>
+            <li><strong>Penalties:</strong> Engine or gearbox penalties can move drivers back even after a strong session.</li>
+          </ul>
+        </section>
+
+        <!-- Sprint races -->
+        <section class="text-block">
+          <h2>Sprint Race Format</h2>
+          <p>
+            On Sprint weekends, qualifying still happens on Friday but sets the grid for a shorter 100 km race on Saturday instead of directly for the Grand Prix.
+          </p>
+          <div class="mini-columns">
+            <div class="mini-tile">
+              <strong>Friday – Qualifying</strong>
+              A standard three‑part qualifying session decides the starting grid for Saturday’s Sprint race.
+            </div>
+            <div class="mini-tile">
+              <strong>Saturday – Sprint</strong>
+              Drivers race over about 100 km; the Sprint finishing order becomes the starting grid for Sunday.
+            </div>
+            <div class="mini-tile">
+              <strong>Sunday – Grand Prix</strong>
+              The grid is based on Sprint results, and full championship points are awarded in the main race.
+            </div>
+            <div class="mini-tile">
+              <strong>Sprint points</strong>
+              Points go to the top 8: 8, 7, 6, 5, 4, 3, 2, and 1 point for 1st through 8th place.
+            </div>
+          </div>
+          <div class="side-note">
+            A strong Sprint can rescue a bad qualifying or make a good one even better, while crashes or mistakes can ruin a driver’s Sunday starting spot.
+          </div>
+        </section>
+
+        <!-- Why it matters -->
+        <section class="text-block">
+          <h2>Why These Formats Matter</h2>
+          <p>
+            The updated qualifying rules and Sprint races add more pressure points across the weekend, so every lap can change the story of a driver’s season.
+          </p>
+          <div class="mini-columns">
+            <div class="mini-tile">
+              <strong>More pressure in Q1 & Q2</strong>
+              With 6 drivers eliminated twice, midfield and even front‑running teams face real risk of an early exit.
+            </div>
+            <div class="mini-tile">
+              <strong>Extra scoring chances</strong>
+              Sprint points reward consistency and aggression, especially for drivers chasing the title from behind.
+            </div>
+            <div class="mini-tile">
+              <strong>Strategy trade‑offs</strong>
+              Teams must balance taking risks to gain Sprint positions against protecting the car for the Grand Prix.
+            </div>
+            <div class="mini-tile">
+              <strong>Fans see more action</strong>
+              With competitive sessions on Friday, Saturday, and Sunday, there are fewer “quiet” days at Sprint events.
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: IMAGE STACK WITH CLICK TO ZOOM -->
+      <aside class="image-stack">
+        <!-- Qualifying image -->
+        <article class="image-card">
+          <div class="image-top zoom-image-wrapper"
+               data-full="Qualifying.png"
+               data-caption="Qualifying is a flat‑out time trial where drivers push on low fuel and fresh tyres to grab the best starting position.">
+            <img src="Qualifying.png"
+                 alt="F1 car taking a fast qualifying lap">
+          </div>
+          <div class="image-caption-bar">
+            Qualifying is a flat‑out time trial where drivers push on low fuel and fresh tyres to grab the best starting position.
+          </div>
+        </article>
+
+        <!-- Sprint start image -->
+        <article class="image-card">
+          <div class="image-top zoom-image-wrapper"
+               data-full="Chinese sprint.png"
+               data-caption="Sprint races give drivers a second race‑style launch and another chance to score points across the weekend.">
+            <img src="Chinese sprint.png"
+                 alt="Start of a Formula 1 Sprint race with full grid">
+          </div>
+          <div class="image-caption-bar">
+            Sprint races give drivers a second race‑style launch and another chance to score points across the weekend.
+          </div>
+        </article>
+
+        <!-- Grid formation image -->
+        <article class="image-card">
+          <div class="image-top zoom-image-wrapper"
+               data-full="https://cdn-6.motorsport.com/images/mgl/2wBNede0/s800/starting-grid.jpg"
+               data-caption="The final grid order combines qualifying results, Sprint positions, and any penalties before lights out on Sunday.">
+            <img src="https://cdn-6.motorsport.com/images/mgl/2wBNede0/s800/starting-grid.jpg"
+                 alt="Where each car lines up shapes first‑lap tactics, pit‑stop timing, and overall race strategy">
+          </div>
+          <div class="image-caption-bar">
+            Where each car lines up shapes first‑lap tactics, pit‑stop timing, and overall race strategy.
+          </div>
+        </article>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Modal for zoom images -->
+  <div class="modal" id="imageModal">
+    <div class="modal-content">
+      <span class="modal-close" id="modalClose">&times;</span>
+      <img src="" alt="Full view" id="modalImg">
+      <div id="modalCaption" class="modal-caption"></div>
+    </div>
+  </div>
+
+  <script>
+    // NAVBAR TOGGLE
+    function toggleMenu() {
+      document.getElementById('navMenu').classList.toggle('active');
+    }
+
+    // IMAGE MODAL (click-to-zoom)
+    const modal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('modalImg');
+    const modalCaption = document.getElementById('modalCaption');
+    const modalClose = document.getElementById('modalClose');
+
+    document.querySelectorAll('.zoom-image-wrapper').forEach(wrapper => {
+      wrapper.addEventListener('click', () => {
+        const img = wrapper.querySelector('img');
+        const fullSrc = wrapper.getAttribute('data-full') || img.src;
+        const captionText = wrapper.getAttribute('data-caption') || img.alt || '';
+        modalImg.src = fullSrc;
+        modalCaption.textContent = captionText;
+        modal.classList.add('open');
+      });
+    });
+
+    modalClose.addEventListener('click', () => {
+      modal.classList.remove('open');
+      modalImg.src = '';
+      modalCaption.textContent = '';
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.remove('open');
+        modalImg.src = '';
+        modalCaption.textContent = '';
+      }
+    });
+  </script>
+</body>
+</html>

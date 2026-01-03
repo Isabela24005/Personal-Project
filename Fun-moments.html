@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>F1 Fun Moments - Scrapbook</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: "Montserrat", Arial, sans-serif;
+            background: linear-gradient(135deg, #fdf8f0 0%, #f5f2ed 100%);
+            color: #333;
+        }
+
+        /* NAVBAR (same style as pets page) */
+        .navbar {
+            display: flex;
+            align-items: center;
+            background: #1a2039;
+            padding: 0 40px;
+            height: 64px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #ffffff;
+            text-decoration: none;
+        }
+        .back-scrapbook {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+        .back-scrapbook:hover { background: rgba(0,0,0,0.2); }
+        .nav-menu { margin-left: auto; }
+        .nav-link {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+        .nav-link:hover { background: rgba(0,0,0,0.2); }
+
+        /* PAGE HEADER */
+        .page-header {
+            text-align: center;
+            padding: 50px 20px 40px;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7b733 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-header::before {
+            content: '🎉';
+            position: absolute;
+            font-size: 7rem;
+            top: -40px;
+            right: -40px;
+            opacity: 0.12;
+        }
+        .page-title {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+        .page-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        /* MAIN LAYOUT WITH SIDEBAR */
+        .layout {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px 60px;
+            display: grid;
+            grid-template-columns: minmax(0, 3fr) minmax(260px, 1fr);
+            gap: 32px;
+        }
+        @media (max-width: 950px) {
+            .layout { grid-template-columns: 1fr; }
+        }
+
+        /* SCRAPBOOK GRID (24+ items) */
+        .moments-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+        .moment-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            justify-content: center;
+        }
+        .moment-card {
+            flex: 0 0 230px;
+            max-width: 240px;
+            background: linear-gradient(145deg, #fdfdfd 0%, #f9f7f4 100%);
+            border-radius: 18px;
+            padding: 18px 16px 16px;
+            box-shadow:
+                0 10px 24px rgba(0,0,0,0.12),
+                0 3px 10px rgba(226,27,60,0.12),
+                inset 0 1px 0 rgba(255,255,255,0.9);
+            border: 2px solid transparent;
+            position: relative;
+            transform: rotate(var(--r, -1.8deg));
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .moment-card:nth-child(4n+1) { --r: -1.2deg; }
+        .moment-card:nth-child(4n+2) { --r: 1.4deg; }
+        .moment-card:nth-child(4n+3) { --r: -2.3deg; }
+        .moment-card:nth-child(4n+4) { --r: 2deg; }
+        .moment-card:hover {
+            transform: translateY(-8px) rotate(0deg) scale(1.03);
+            box-shadow:
+                0 22px 40px rgba(0,0,0,0.2),
+                0 8px 20px rgba(226,27,60,0.25);
+            border-color: rgba(226,27,60,0.4);
+        }
+        .moment-photo {
+            width: 100%;
+            height: 145px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-bottom: 10px;
+            border: 3px solid #fff;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .moment-photo:hover {
+            transform: scale(1.02);
+        }
+        .moment-title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #e21b3c;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+        .moment-text {
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.55;
+        }
+        .tape {
+            position: absolute;
+            top: -8px;
+            left: 24px;
+            width: 52px;
+            height: 15px;
+            background: linear-gradient(45deg, #f8e7ba, #f5d98c);
+            border-radius: 6px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+            transform: rotate(-6deg);
+        }
+        .tape-right {
+            left: auto;
+            right: 24px;
+            transform: rotate(6deg);
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            background: #fff;
+            border-radius: 18px;
+            padding: 20px 18px 22px;
+            box-shadow:
+                0 12px 30px rgba(0,0,0,0.12),
+                inset 0 1px 0 rgba(255,255,255,0.9);
+            border: 2px solid rgba(0,0,0,0.04);
+            position: sticky;
+            top: 80px;
+            align-self: start;
+        }
+        .sidebar-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #e21b3c;
+            margin-bottom: 10px;
+        }
+        .sidebar-section {
+            margin-bottom: 18px;
+        }
+        .sidebar-section h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: #333;
+        }
+        .sidebar-section p {
+            font-size: 0.88rem;
+            color: #555;
+            line-height: 1.5;
+        }
+        .sidebar-list {
+            list-style: none;
+            margin-top: 6px;
+        }
+        .sidebar-list li {
+            font-size: 0.88rem;
+            margin-bottom: 4px;
+            padding-left: 10px;
+            position: relative;
+        }
+        .sidebar-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #e21b3c;
+        }
+
+        /* MODAL - SAME AS PETS PAGE */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal.open {
+            display: flex;
+            flex-direction: column;
+        }
+        .modal-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 20px;
+        }
+        .modal-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1000;
+        }
+        .modal-close:hover {
+            color: #ccc;
+        }
+        #modalImg {
+            max-width: 100%;
+            max-height: 70vh;
+            border-radius: 20px;
+            object-fit: contain;
+        }
+        #modalCaption {
+            margin-top: 15px;
+            text-align: center;
+            color: #f1f1f1;
+            font-size: 1.1rem;
+            max-width: 80%;
+        }
+
+        @media (max-width: 600px) {
+            .moment-card { flex: 0 0 100%; max-width: 320px; }
+            .navbar { padding: 0 15px; }
+            .logo-section { gap: 15px; }
+            .modal-close { top: -40px; font-size: 35px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo-section">
+            <a href="index.html" class="logo">F1 Guide</a>
+            <a href="scrapbook.html" class="back-scrapbook">← Back to Scrapbook</a>
+        </div>
+        <div class="nav-menu"></div>
+    </nav>
+
+    <!-- HEADER -->
+    <header class="page-header">
+        <h1 class="page-title">Fun Driver Moments</h1>
+        <p class="page-subtitle">Off‑track laughs, downtime, celebrations and behind‑the‑scenes chaos</p>
+    </header>
+
+    <!-- MAIN LAYOUT -->
+    <main class="layout">
+        <!-- LEFT: SCRAPBOOK GRID -->
+        <section class="moments-grid">
+
+            <!-- ROW 1 (4 cards) -->
+            <div class="moment-row">
+                <article class="moment-card">
+                    <div class="tape"></div>
+                    <img src="https://i.ytimg.com/vi/4nbwudq8p2c/maxresdefault.jpg" alt="Ferrari drivers sing Merry Christmas" class="moment-photo">
+                    <div class="moment-title">A Ferrari Christmas</div>
+                    <p class="moment-text">Ferrari drivers sing Merry Christmas.</p>
+                </article>
+
+                <article class="moment-card">
+                    <div class="tape tape-right"></div>
+                    <img src="https://www.topgear.com/sites/default/files/2025/05/1-Lego-F1-Parade.jpg" alt="Formula 1 drivers get a chance to driver around in lego F1 cars during the Miami drivers parade" class="moment-photo">
+                    <div class="moment-title">Lego chaos</div>
+                    <p class="moment-text">Formula 1 drivers get a chance to driver around in lego F1 cars during the Miami drivers parade</p>
+                </article>
+
+                <article class="moment-card">
+                    <div class="tape"></div>
+                    <img src="Lizard.png" alt="Track marshals chase after a lizard on track" class="moment-photo">
+                    <div class="moment-title">Lizard on track!</div>
+                    <p class="moment-text">Track marshals chase after a lizard on track</p>
+                </article>
+
+                <article class="moment-card">
+                    <div class="tape tape-right"></div>
+                    <img src="Sticker war.png" alt="Max Verstappen after putting a Redbull sticker on Charle's shoulder." class="moment-photo">
+                    <div class="moment-title">Paddock pranks</div>
+                    <p class="moment-text">Max Verstappen after putting a Redbull sticker on Charle's shoulder.</p>
+                </article>
+            </div>
+
+            <!-- ROW 2 -->
+            <div class="moment-row">
+                <article class="moment-card">
+                    <div class="tape"></div>
+                    <img src="https://www.topgear.com/sites/default/files/news-listicle/image/p-20170709-02417_hires_jpeg_24bit_rgb.jpg" alt="Ricciardo celebrating an F1 win by drinking champange from his shoe" class="moment-photo">
+                    <div class="moment-title">Crazy celebrations</div>
+                    <p class="moment-text">Ricciardo celebrating an F1 win by drinking champange from his shoe</p>
+                </article>
+
+                <article class="moment-card">
+                    <div class="tape tape-right"></div>
+                    <img src="https://i.ytimg.com/vi/oQ_-toDcEFU/maxresdefault.jpg" alt="Driver laughing at jokes made during press conference's." class="moment-photo">
+                    <div class="moment-title">Press conference laughs</div>
+                    <p class="moment-text">Drivers laughing at jokes made during press conference's</p>
+                </article>
+
+                <article class="moment-card">
+                    <div class="tape"></div>
+                    <img src="Stolen phone.png" alt="Issack, Max, and Fernando take a photo with Alex Albon's phone" class="moment-photo">
+                    <div class="moment-title">Stolen phone</div>
+                    <p class="moment-text">Issack,Max, and Fernando take a photo with Alex Albon's phone.</p>
+                </article>
+
+                <article class="moment-card">
+                    <div class="tape tape-right"></div>
+                    <img src="https://cdn01.justjared.com/wp-content/uploads/2024/10/f1-mexico/formula-1-drivers-arrive-at-paddock-in-mexico-01.jpg" alt="Sergio Perez dressed for the Mexico GP" class="moment-photo">
+                    <div class="moment-title">Dress‑up days</div>
+                    <p class="moment-text">Sergio Perez dressed for the Mexico GP.</p>
+                </article>
+            </div>
+
+            <!-- ROW 3 -->
+            <div class="moment-row">
+                <article class="moment-card">
+                    <div class="tape"></div>
+                    <img src="Detective.png" alt="Oscar Piastri checking out Ferrari's car" class="moment-photo">
+                    <div class="moment-title">Detective Piastri</div>
+                    <p class="moment-text">Oscar Piastri checking out Ferrari's car.</p>
+                </article>
+
+                <article class="moment-card">
+                    <div class="tape tape-right"></div>
+                    <img src="https://static.independent.co.uk/2023/07/23/20/Lando%20Norris.00_00_02_13.Still001.jpg?width=1200&height=1200&fit=crop" alt="The moment when Lando Norris accidently breaks Verstappen's trophy" class="moment-photo">
+                    <div class="moment-title">Trophy trouble</div>
+                    <p class="moment-text">The moment when Lando Norris accidently breaks Verstappen's trophy.</p>
+                </article>
+
+                <article class="moment-card">
+                    <div class="tape"></div>
+                    <img src="Top secret.png" alt="The McLaren team hides their car from the camera man's view." class="moment-photo">
+                    <div class="moment-title">Top secret McLaren</div>
+                    <p class="moment-text">The McLaren team hides their car from the camera man's view.</p>
+                </article>
+
+                <article class="moment-card">
+                    <div class="tape tape-right"></div>
+                    <img src="https://scontent-atl3-2.xx.fbcdn.net/v/t39.30808-6/524492360_122145863066705441_7924101389681141763_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=aa7b47&_nc_ohc=9y9o2N-xlCkQ7kNvwGWthP7&_nc_oc=AdnpqlCMsYtZM42bmZiPppb9-sAN0Pa0FhNvzgOh_s3BiMRTjhQnrPUKYKqd6GLS5E_327CR5GuH96hGBQW5rNZ4&_nc_zt=23&_nc_ht=scontent-atl3-2.xx&_nc_gid=vCzNNiDFpfVNWpPpevberQ&oh=00_AfrzUah0PKREx_LpzGNDO6G4Hx7R67WEih7816j1Zs-eFQ&oe=695E3DF3" alt="Track marshals fishing in the rain." class="moment-photo">
+                    <div class="moment-title">Rain‑day fun</div>
+                    <p class="moment-text">Track marshals fishing in the rain.</p>
+                </article>
+            </div>
+
+            <!-- ROW 4 -->
+            <div class="moment-row">
+                <article class="moment-card">
+                    <div class="tape"></div>
+                    <img src="Emoji.png" alt="Charles Leclerc and Carlos Sainz guess countries based on emojis." class="moment-photo">
+                    <div class="moment-title">Paddock races</div>
+                    <p class="moment-text">Charles Leclerc and Carlos Sainz guess countres based on emojis.</p>
+                </article>
+
+                <article class="moment-card">
+                    <div class="tape tape-right"></div>
+                    <img src="https://i.ytimg.com/vi/_DQCd3zvWNo/maxresdefault.jpg" alt="Cooking with Grosjean." class="moment-photo">
+                    <div class="moment-title">Chef mode</div>
+                    <p class="moment-text">Cooking with Grosjean.</p>
+                </article>
+
+                <article class="moment-card">
+                    <div class="tape"></div>
+                    <img src="Paddle.jpg" alt="F1 drivers meet to play padel." class="moment-photo">
+                    <div class="moment-title">Padel</div>
+                    <p class="moment-text">F1 drivers meet to play padel.</p>
+                </article>
+
+                <article class="moment-card">
+                    <div class="tape tape-right"></div>
+                    <img src="https://i.dailymail.co.uk/i/pix/2017/10/04/14/4507364700000578-0-Daniel_Ricciardo_poses_for_a_selfie_with_sleeping_Red_Bull_team_-a-26_1507122077445.jpg" alt="Daniel Ricciardo poses with a sleepy Max Verstappen." class="moment-photo">
+                    <div class="moment-title">Airport adventures</div>
+                    <p class="moment-text">Daniel Ricciardo poses with a sleepy Max Verstappen.</p>
+                </article>
+            </div>
+
+        </section>
+
+        <!-- RIGHT: SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-title">About This Page</div>
+                <p>Fun Moments collects off‑track jokes, celebrations, and behind‑the‑scenes snapshots that show how relaxed and playful the F1 grid can be when the helmets come off.</p>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Where to Find More</h4>
+                <ul class="sidebar-list">
+                    <li>Driver Instagram stories</li>
+                    <li>F1's official Youtube highlights</li>
+                    <li>Team radio archives</li>
+                    <li>Fan event photos</li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Why These Moments Matter</h4>
+                <p>F1 is 99% intense racing, but these 1% moments show the human side and make fans love drivers beyond the track.</p>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Tip</h4>
+                <p>Catch the drivers on the grid walk, thats when you get the most unfiltered, funny reactions!</p>
+            </div>
+        </aside>
+    </main>
+
+    <!-- MODAL (same as Pets page) -->
+    <div class="modal" id="imageModal">
+        <div class="modal-content">
+            <span class="modal-close" id="modalClose">&times;</span>
+            <img id="modalImg" src="" alt="">
+            <div id="modalCaption"></div>
+        </div>
+    </div>
+
+    <script>
+        // Make all moment images clickable (same as Pets page)
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImg');
+        const modalCaption = document.getElementById('modalCaption');
+        const modalClose = document.getElementById('modalClose');
+
+        document.querySelectorAll('.moment-photo').forEach(img => {
+            img.addEventListener('click', () => {
+                modal.classList.add('open');
+                modalImg.src = img.src;
+                modalImg.alt = img.alt;
+                modalCaption.textContent = img.alt || '';
+            });
+        });
+
+        modalClose.addEventListener('click', () => {
+            modal.classList.remove('open');
+            modalImg.src = '';
+            modalCaption.textContent = '';
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('open');
+                modalImg.src = '';
+                modalCaption.textContent = '';
+            }
+        });
+    </script>
+</body>
+</html>

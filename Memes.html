@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>F1 Memes - Scrapbook</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: "Montserrat", Arial, sans-serif;
+            background: linear-gradient(135deg, #fdf8f0 0%, #f5f2ed 100%);
+            color: #333;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            align-items: center;
+            background: #1a2039;
+            padding: 0 40px;
+            height: 64px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #ffffff;
+            text-decoration: none;
+        }
+        .back-scrapbook {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+        .back-scrapbook:hover { background: rgba(0,0,0,0.2); }
+        .nav-menu { margin-left: auto; }
+
+        /* PAGE HEADER */
+        .page-header {
+            text-align: center;
+            padding: 50px 20px 40px;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-header::before {
+            content: '😂';
+            position: absolute;
+            font-size: 7rem;
+            top: -40px;
+            right: -40px;
+            opacity: 0.12;
+        }
+        .page-title {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+        .page-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        /* MAIN LAYOUT */
+        .layout {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px 60px;
+            display: grid;
+            grid-template-columns: minmax(0, 3fr) minmax(260px, 1fr);
+            gap: 32px;
+        }
+        @media (max-width: 950px) {
+            .layout { grid-template-columns: 1fr; }
+        }
+
+        /* MEME GRID - 24 CARDS */
+        .meme-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+        .meme-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            justify-content: center;
+        }
+        .meme-card {
+            flex: 0 0 230px;
+            max-width: 240px;
+            background: linear-gradient(145deg, #fdfdfd 0%, #f9f7f4 100%);
+            border-radius: 18px;
+            padding: 18px 16px 16px;
+            box-shadow:
+                0 10px 24px rgba(0,0,0,0.12),
+                0 3px 10px rgba(245,158,11,0.15),
+                inset 0 1px 0 rgba(255,255,255,0.9);
+            border: 2px solid transparent;
+            cursor: pointer;
+            position: relative;
+            transform: rotate(var(--r, -1.8deg));
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .meme-card:nth-child(4n+1) { --r: -1.2deg; }
+        .meme-card:nth-child(4n+2) { --r: 1.4deg; }
+        .meme-card:nth-child(4n+3) { --r: -2.3deg; }
+        .meme-card:nth-child(4n+4) { --r: 2deg; }
+        .meme-card:hover {
+            transform: translateY(-8px) rotate(0deg) scale(1.03);
+            box-shadow:
+                0 22px 40px rgba(0,0,0,0.2),
+                0 8px 20px rgba(245,158,11,0.3);
+            border-color: rgba(245,158,11,0.5);
+        }
+
+        /* Match Radio Rewind / Flags image size */
+        .meme-photo {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border: 3px solid #fff;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+            cursor: pointer;
+            transition: transform 0.25s ease, filter 0.25s ease;
+        }
+        .meme-photo:hover {
+            transform: scale(1.05);
+            filter: brightness(0.9);
+        }
+
+        .meme-title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #f59e0b;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+        .meme-text {
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.55;
+        }
+        .tape {
+            position: absolute;
+            top: -8px;
+            left: 24px;
+            width: 52px;
+            height: 15px;
+            background: linear-gradient(45deg, #fef3c7, #fde68a);
+            border-radius: 6px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+            transform: rotate(-6deg);
+        }
+        .tape-right {
+            left: auto;
+            right: 24px;
+            transform: rotate(6deg);
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            background: #fff;
+            border-radius: 18px;
+            padding: 20px 18px 22px;
+            box-shadow:
+                0 12px 30px rgba(0,0,0,0.12),
+                inset 0 1px 0 rgba(255,255,255,0.9);
+            border: 2px solid rgba(0,0,0,0.04);
+            position: sticky;
+            top: 80px;
+            align-self: start;
+        }
+        .sidebar-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #f59e0b;
+            margin-bottom: 10px;
+        }
+        .sidebar-section {
+            margin-bottom: 18px;
+        }
+        .sidebar-section h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: #333;
+        }
+        .sidebar-section p {
+            font-size: 0.88rem;
+            color: #555;
+            line-height: 1.5;
+        }
+        .sidebar-list {
+            list-style: none;
+            margin-top: 6px;
+        }
+        .sidebar-list li {
+            font-size: 0.88rem;
+            margin-bottom: 4px;
+            padding-left: 10px;
+            position: relative;
+        }
+        .sidebar-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #f59e0b;
+            font-size: 0.8rem;
+        }
+
+        /* Modal (same pattern as Race Flags / Radio Rewind) */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+        }
+        .modal.open { display: flex; }
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+            text-align: center;
+        }
+        .modal-content img {
+            max-width: 100%;
+            max-height: 80vh;
+            display: block;
+            border-radius: 10px;
+            margin: 0 auto;
+        }
+        .modal-close {
+            position: absolute;
+            top: -32px;
+            right: 0;
+            color: #ffffff;
+            font-size: 1.6rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .modal-caption {
+            margin-top: 8px;
+            color: #fff;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            .meme-card { flex: 0 0 100%; max-width: 320px; }
+            .navbar { padding: 0 15px; }
+            .logo-section { gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo-section">
+            <a href="index.html" class="logo">F1 Guide</a>
+            <a href="Scrapbook.html" class="back-scrapbook">← Back to Scrapbook</a>
+        </div>
+        <div class="nav-menu"></div>
+    </nav>
+
+    <!-- HEADER -->
+    <header class="page-header">
+        <h1 class="page-title">F1 Memes</h1>
+        <p class="page-subtitle">Internet's best F1 jokes that never get old</p>
+    </header>
+
+    <!-- MAIN LAYOUT -->
+    <main class="layout">
+        <!-- LEFT: MEME GRID - 24 CARDS -->
+        <section class="meme-grid">
+            <!-- ROW 1 -->
+            <div class="meme-row">
+                <article class="meme-card">
+                    <div class="tape"></div>
+                    <img src="https://preview.redd.it/george-russell-the-t-pose-is-back-v0-wub75q92wf5d1.jpeg?auto=webp&s=b0a006c4fa745cbe2196aedc9df36ec0533c2ecc" alt="George Russell's iconic celebration pose" class="meme-photo">
+                    <div class="meme-title">T-pose</div>
+                    <p class="meme-text">George Russell's iconic celebration pose</p>
+                </article>
+                <article class="meme-card">
+                    <div class="tape tape-right"></div>
+                    <img src="https://i.pinimg.com/1200x/02/c7/58/02c75892a423c9918b0d41082845bdb1.jpg" alt="It's near a fish" class="meme-photo">
+                    <div class="meme-title">No fish!</div>
+                    <p class="meme-text">Carlos and Lando trying Japanese food</p>
+                </article>
+                <article class="meme-card">
+                    <div class="tape"></div>
+                    <img src="https://cdn.images.express.co.uk/img/dynamic/73/590x/secondary/christian-horner-netflix-red-bull-4575659.jpg?r=1677102608758" alt="You've got a problem change your *** car- Christian Horner" class="meme-photo">
+                    <div class="meme-title">Change your car!</div>
+                    <p class="meme-text">You've got a problem change your *** car- Christian Horner</p>
+                </article>
+                <article class="meme-card">
+                    <div class="tape tape-right"></div>
+                    <img src="https://preview.redd.it/eg41p34rgtu41.png?auto=webp&s=a34192d8ae6cb6474e934b84c46a056ecd7b6cd7" alt="Monaco curse continues" class="meme-photo">
+                    <div class="meme-title">Banana Leclerc</div>
+                    <p class="meme-text">Monaco curse continues</p>
+                </article>
+            </div>
+
+            <!-- ROW 2 -->
+            <div class="meme-row">
+                <article class="meme-card">
+                    <div class="tape"></div>
+                    <img src="https://i.ytimg.com/vi/PoWnqJkF6Og/sddefault.jpg" alt="Ki Ki Ki Ra- Daniel Ricciardo" class="meme-photo">
+                    <div class="meme-title">High preformance athlete</div>
+                    <p class="meme-text">Ki Ki Ki Ra- Daniel Ricciardo </p>
+                </article>
+                <article class="meme-card">
+                    <div class="tape tape-right"></div>
+                    <img src="Little lando.png" alt="It was all too much for Little Lando Norris" class="meme-photo">
+                    <div class="meme-title">Sleepy Lando</div>
+                    <p class="meme-text">It was all too much for Little Lando Norris</p>
+                </article>
+                <article class="meme-card">
+                    <div class="tape"></div>
+                    <img src="https://p16-comment-sg-sign.tiktokcdn-us.com/tos-alisg-i-zt8igodiya-sg/1674d079a3c84c40a6303e2a84047406~tplv-jj85edgx6n-image-origin.jpeg?dr=11732&refresh_token=9b0440a3&x-expires=1798779600&x-signature=0WkJtyV4UHSFzhDclEjGrmMsGIc%3D&t=67a6c45e&ps=a0626fcd&shp=ff37627b&shcp=ff37627b&idc=useast5" alt="Whats happen with Max? Nothing just an inchident on the race" class="meme-photo">
+                    <div class="meme-title">Inchident</div>
+                    <p class="meme-text">Whats happen with Max? Nothing just an inchident on the race- Charles Leclerc</p>
+                </article>
+                <article class="meme-card">
+                    <div class="tape tape-right"></div>
+                    <img src="Hollering.png" alt="Pierreeeeeeeeeeeeee Gaslyyyyyyyyyyyyyyyyy" class="meme-photo">
+                    <div class="meme-title">Hooting and hollering</div>
+                    <p class="meme-text">Pierreeeeeeeeeeeeee Gaslyyyyyyyyyyyyyyyyy</p>
+                </article>
+            </div>
+
+            <!-- ROW 3 -->
+            <div class="meme-row">
+                <article class="meme-card">
+                    <div class="tape"></div>
+                    <img src="Printed out.png" alt="I have it. I have it printed out" class="meme-photo">
+                    <div class="meme-title">Printed</div>
+                    <p class="meme-text">I have it. I have it printed out</p>
+                </article>
+                <article class="meme-card">
+                    <div class="tape tape-right"></div>
+                    <img src="https://e0.365dm.com/15/11/1600x900/mclaren-sunbathing-alonso-seat-sunbath-fernando_3376727.jpg?20151114162754" alt="Aston Martin vibes" class="meme-photo">
+                    <div class="meme-title">Deckchair Alonso</div>
+                    <p class="meme-text">Aston Martin vibes</p>
+                </article>
+                <article class="meme-card">
+                    <div class="tape"></div>
+                    <img src="World champion.png" alt="Lando we can be world champion I said" class="meme-photo">
+                    <div class="meme-title">World Champion</div>
+                    <p class="meme-text">Lando we can be world champion I said</p>
+                </article>
+                <article class="meme-card">
+                    <div class="tape tape-right"></div>
+                    <img src="https://ih1.redbubble.net/image.5372890305.9114/raf,360x360,075,t,fafafa:ca443f4786.jpg" alt="George Russell at the Austin Texas drivers parade" class="meme-photo">
+                    <div class="meme-title">Strike a pose</div>
+                    <p class="meme-text">George Russell at the Austin Texas drivers parade</p>
+                </article>
+            </div>
+
+            <!-- ROW 4 -->
+            <div class="meme-row">
+                <article class="meme-card">
+                    <div class="tape"></div>
+                    <img src="Scene.png" alt="Oh no. I've caused a scene" class="meme-photo">
+                    <div class="meme-title">Oh no</div>
+                    <p class="meme-text">Oh no. I've caused a scene</p>
+                </article>
+                <article class="meme-card">
+                    <div class="tape tape-right"></div>
+                    <img src="https://i.ytimg.com/vi/835O98ei3-Y/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLChkeHGhoxJNq-K382LiGFhCzWN7A" alt="Bwoah" class="meme-photo">
+                    <div class="meme-title">Classic response</div>
+                    <p class="meme-text">Bwoah</p>
+                </article>
+                <article class="meme-card">
+                    <div class="tape"></div>
+                    <img src="Joke.png" alt="Lando Norris and Daniel Ricciardo tell each other dad jokes" class="meme-photo">
+                    <div class="meme-title">Sofishticated</div>
+                    <p class="meme-text">Lando Norris and Daniel Ricciardo tell each other dad jokes</p>
+                </article>
+                <article class="meme-card">
+                    <div class="tape tape-right"></div>
+                    <img src="Strategy mixup.png" alt="Ferrari messes up and use the wrong tires" class="meme-photo">
+                    <div class="meme-title">Ferrari mixup</div>
+                    <p class="meme-text">Ferrari messes up and use the wrong tires</p>
+                </article>
+            </div>
+
+            <!-- ROW 5 -->
+            <div class="meme-row">
+                <article class="meme-card">
+                    <div class="tape"></div>
+                    <img src="Vega.png" alt="Checo Perezzzzzz, what am I supposed to do?" class="meme-photo">
+                    <div class="meme-title">Vegas confusion</div>
+                    <p class="meme-text">Checo Perezzzzzz, what am I supposed to do?</p>
+                </article>
+                <article class="meme-card">
+                    <div class="tape tape-right"></div>
+                    <img src="Rookie of the year.png" alt="George is rookie of the year" class="meme-photo">
+                    <div class="meme-title">Presentation</div>
+                    <p class="meme-text">George is rookie of the year</p>
+                </article>
+                <article class="meme-card">
+                    <div class="tape"></div>
+                    <img src="I am stupid (1).png" alt="I am stupid" class="meme-photo">
+                    <div class="meme-title">Azerbaijan disaster</div>
+                    <p class="meme-text">I am stupid</p>
+                </article>
+                <article class="meme-card">
+                    <div class="tape tape-right"></div>
+                    <img src="Issack's crashout.png" alt="I DESTROYED THE CAR" class="meme-photo">
+                    <div class="meme-title">Issack's crashout</div>
+                    <p class="meme-text">I DESTROYED THE CAR</p>
+                </article>
+            </div>
+
+            <!-- ROW 6 -->
+            <div class="meme-row">
+                <article class="meme-card">
+                    <div class="tape"></div>
+                    <img src="Leclerc kid.png" alt="Charles Leclercccccgh" class="meme-photo">
+                    <div class="meme-title">Leclerc kid</div>
+                    <p class="meme-text">Charles Leclercccccgh</p>
+                </article>
+                <article class="meme-card">
+                    <div class="tape tape-right"></div>
+                    <img src="https://i.ytimg.com/vi/Nq82CB-zOto/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGGUgWShNMA8=&rs=AOn4CLB7iN3omUMs_7jN358x_a72zZXAtw" alt="It's always if if if right" class="meme-photo">
+                    <div class="meme-title">If</div>
+                    <p class="meme-text">It's always if if if right</p>
+                </article>
+                <article class="meme-card">
+                    <div class="tape"></div>
+                    <img src="https://external-preview.redd.it/george-he-cant-deal-with-adversity-when-things-dont-go-his-v0-akkkgr97x9swP_7CvTyx9ZC9pV5ZI9KzGGuC1pvmSzo.jpg?auto=webp&s=2c1928a17e72b19c7dd2dff7667327753714ec27" alt="Unnecessary anger and borderline violence" class="meme-photo">
+                    <div class="meme-title">Detective George</div>
+                    <p class="meme-text">Unnecessary anger and borderline violence</p>
+                </article>
+                <article class="meme-card">
+                    <div class="tape tape-right"></div>
+                    <img src="Lewis vibing.png" alt="Lewis Hamilton during the national anthem vibing to his music" class="meme-photo">
+                    <div class="meme-title">All vibes</div>
+                    <p class="meme-text">Lewis Hamilton during the national anthem vibing to his music</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- RIGHT: SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-title">About This Page</div>
+                <p>Internet's best F1 memes that capture every dramatic, funny, and chaotic grid moment.</p>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Meme Classics</h4>
+                <ul class="sidebar-list">
+                    <li>George Russell T-Pose (Mexico 2023)</li>
+                    <li>Ki Ki Ki Ra (Ricciardo 2019)</li>
+                    <li>Banana Leclerc (Monaco)</li>
+                    <li>Bwoah (Raikkonen responds)</li>
+                </ul>
+            </div>
+            <div class="sidebar-section">
+                <h4>Ultimate Goals</h4>
+                <ul class="sidebar-list">
+                    <li>10k+ likes on Twitter meme post</li>
+                    <li>Perfect reaction template</li>
+                    <li>Drivers react to your meme on Instagram</li>
+                    <li>Land in r/formula1 top</li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Pro Tips</h4>
+                <p>Screenshot radio gold instantly. Use Canva for quick edits. Post to Twitter/Reddit during quali!</p>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Meme Fact</h4>
+                <p>George Russell's T-Pose started as F1 intro animation, became his signature celebration pose!</p>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Modal (shared style with other pages) -->
+    <div class="modal" id="imageModal">
+        <div class="modal-content">
+            <span class="modal-close" id="modalClose">&times;</span>
+            <img src="" alt="Full view" id="modalImg">
+            <div id="modalCaption" class="modal-caption"></div>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImg');
+        const modalCaption = document.getElementById('modalCaption');
+        const modalClose = document.getElementById('modalClose');
+
+        document.querySelectorAll('.meme-photo').forEach(img => {
+            img.addEventListener('click', () => {
+                modalImg.src = img.src;
+                modalCaption.textContent = img.alt;
+                modal.classList.add('open');
+            });
+        });
+
+        modalClose.addEventListener('click', () => {
+            modal.classList.remove('open');
+            modalImg.src = '';
+            modalCaption.textContent = '';
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('open');
+                modalImg.src = '';
+                modalCaption.textContent = '';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Notable Past Drivers</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Montserrat", Arial, sans-serif;
+      background: #ffffffff;
+      color: #000000ff;
+      line-height: 1.6;
+    }
+
+    /* ===== NAVBAR - SAME AS WHAT-IS-F1 PAGE (REPLACED) ===== */
+    .navbar {
+        display: flex;
+        align-items: center;
+        background: #1a2039;
+        padding: 0 15px;
+        height: 52px;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 35px;
+    }
+    .logo {
+        font-size: 1.3rem;
+        font-weight: 900;
+        letter-spacing: 1.5px;
+        color: #fff;
+        flex-shrink: 0;
+        text-decoration: none;
+    }
+    .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        padding: 4px;
+        margin-left: auto;
+    }
+    .hamburger span {
+        width: 22px;
+        height: 2.5px;
+        background: #fff;
+        margin: 2.5px 0;
+        transition: 0.3s;
+        border-radius: 2px;
+    }
+    .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+    }
+    .nav-item {
+        position: relative;
+        font-size: 0.92rem;
+        font-weight: 600;
+    }
+    .nav-link {
+        color: #fff;
+        text-decoration: none;
+        padding: 8px 10px;
+        border-radius: 6px;
+        transition: background 0.22s;
+    }
+    .nav-link:hover { 
+        background: #1a2039; 
+    }
+    .dropdown {
+        display: none;
+        position: absolute;
+        left: 0;
+        top: 100%;
+        min-width: 150px;
+        max-height: 60vh;
+        overflow-y: auto;
+        background: #ffffff;
+        border-radius: 0 0 10px 10px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.18);
+        padding: 4px 0;
+    }
+    .nav-item:hover .dropdown,
+    .nav-item:focus-within .dropdown {
+        display: block;
+    }
+    .dropdown-link {
+        display: block;
+        color: #000000;
+        padding: 5px 12px;
+        text-decoration: none;
+        font-size: 0.88em;
+        transition: background 0.15s;
+    }
+    .dropdown-link:hover {
+        background: #f2f2f2;
+        color: #e21b3c;
+    }
+    .nav-item:last-child .dropdown {
+        left: auto;
+        right: 0;
+        top: 100% !important;
+        border-radius: 0 0 10px 10px !important;
+    }
+
+    /* MOBILE */
+    @media (max-width: 900px) {
+        .hamburger { display: flex; }
+        .nav-menu {
+            position: fixed;
+            top: 52px;
+            left: 0;
+            width: 100vw;
+            height: calc(100vh - 52px);
+            background: rgba(10,15,26,0.95);
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 0;
+            padding: 20px 0;
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+            z-index: 1001;
+        }
+        .nav-menu.active { transform: translateY(0); }
+        .nav-item { width: 90%; text-align: center; }
+        .nav-link { display: block; padding: 15px; font-size: 1.1rem; }
+        .dropdown {
+            position: static;
+            width: 100%;
+            max-height: none;
+            background: #ffffff;
+            box-shadow: none;
+            border-radius: 0;
+        }
+        .dropdown-link {
+            color: #000000;
+        }
+        .navbar {
+            padding: 0 12px;
+        }
+    }
+
+    /* ALL PAGE CONTENT (UNCHANGED) */
+    .wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 16px 60px;
+    }
+    h1 {
+      font-size: 2.3rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .subtitle {
+      font-size: 1rem;
+      color: #000000ff;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .drivers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+    @media (max-width: 1000px) {
+      .drivers-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 750px) {
+      .drivers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 500px) {
+      .drivers-grid { grid-template-columns: 1fr; }
+    }
+
+    .driver-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: visible;
+      cursor: pointer;
+    }
+    .driver-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+      border-radius: 16px;
+      box-shadow: 0 14px 35px rgba(0,0,0,0.6);
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+    .driver-card:hover img {
+      transform: scale(1.03);
+      filter: brightness(0.85);
+    }
+
+    .driver-dropdown {
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      transform: translate(-50%, 10px);
+      width: 260px;
+      background: #000000ff;
+      color: #f5f5f5;
+      padding: 12px 14px;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.7);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 10;
+    }
+    .driver-dropdown::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 0 8px 8px 8px;
+      border-style: solid;
+      border-color: transparent transparent #101325 transparent;
+    }
+    .driver-card:hover .driver-dropdown {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0);
+    }
+
+    .driver-name {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .driver-meta {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #ffd86a;
+      margin-bottom: 6px;
+    }
+    .driver-description {
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: #e1e1f5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">F1 Guide</a>
+    <div class="nav-menu" id="navMenu">
+        <div class="nav-item">
+            <a href="#" class="nav-link">About F1</a>
+            <div class="dropdown">
+                <a href="what-is-formula1.html" class="dropdown-link">What is Formula 1</a>
+                <a href="History-of-F1.html" class="dropdown-link">History of F1</a>
+                <a href="F1-glossary.html" class="dropdown-link">F1 Glossary</a>
+            </div>
+        </div>
+        <div class="nav-item">
+            <a href="#" class="nav-link">Teams And Drivers</a>
+            <div class="dropdown">
+                <a href="2025-constructors.html" class="dropdown-link">2025 Constructors Championship</a>
+                <a href="Current-drivers.html" class="dropdown-link">Current Drivers</a>
+                <a href="Notable-past-drivers.html" class="dropdown-link">Notable Past Drivers</a>
+                <a href="Driver-academies.html" class="dropdown-link">Driver Academies</a>
+            </div>
+        </div>
+        <div class="nav-item">
+            <a href="#" class="nav-link">Cars and Technology</a>
+            <div class="dropdown">
+                <a href="Car-designs-and-innovations.html" class="dropdown-link">Car Design and Innovations</a>
+                <a href="Power-units-and-aerodynamics.html" class="dropdown-link">Power Units & Aerodynamics</a>
+                <a href="Technical-rules.html" class="dropdown-link">Technical Rules</a>
+            </div>
+        </div>
+        <div class="nav-item">
+            <a href="#" class="nav-link">Tires</a>
+            <div class="dropdown">
+                <a href="Tire-types-and-compounds.html" class="dropdown-link">Tire Types and Compounds</a>
+                <a href="Tire-rules-and-allocations.html" class="dropdown-link">Tire Rules and Allocations</a>
+                <a href="Tire-strategy.html" class="dropdown-link">Tire Strategy</a>
+            </div>
+        </div>
+        <div class="nav-item">
+            <a href="#" class="nav-link">Race and Circuits</a>
+            <div class="dropdown">
+                <a href="Race-calender.html" class="dropdown-link">Race Calendar</a>
+                <a href="GP-circuits.html" class="dropdown-link">GP Circuits</a>
+                <a href="Notable-races-and-moments.html" class="dropdown-link">Notable Races and Moments</a>
+            </div>
+        </div>
+        <div class="nav-item">
+            <a href="#" class="nav-link">How F1 Works</a>
+            <div class="dropdown">
+                <a href="Race-formats-and-scoring.html" class="dropdown-link">Race Formats and Scoring</a>
+                <a href="Qualifying-&-sprint-races.html" class="dropdown-link">Qualifying & Sprint Races</a>
+                <a href="Race-flags-and-signals.html" class="dropdown-link">Race Flags and Signals</a>
+            </div>
+        </div>
+        <div class="nav-item">
+            <a href="#" class="nav-link">Fan Zone</a>
+            <div class="dropdown">
+                <a href="How-to-watch-and-attend.html" class="dropdown-link">How to Watch and Attend</a>
+                <a href="Fan-clubs-and-experiences.html" class="dropdown-link">Fan Clubs and Experiences</a>
+                <a href="Trivia-and-fun-facts.html" class="dropdown-link">Trivia and Fun Facts</a>
+                <a href="Scrapbook.html" class="dropdown-link">Scrapbook</a>
+            </div>
+        </div>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+  </nav>
+
+  <!-- PAGE CONTENT -->
+  <main class="wrapper">
+    <h1>Notable Past Drivers</h1>
+    <p class="subtitle">Hover over each driver to see their championships and why they are remembered in Formula 1 history.</p>
+
+    <section class="drivers-grid">
+      <!-- 1. Juan Manuel Fangio -->
+      <article class="driver-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Fangio_in_1955_%28cropped%29.jpg" alt="Juan Manuel Fangio">
+        <div class="driver-dropdown">
+          <div class="driver-name">Juan Manuel Fangio (Argentina)</div>
+          <div class="driver-meta">5-time World Champion (1951, 1954, 1955)</div>
+          <div class="driver-description">
+            Dominated F1’s first decade with remarkable skill and precision across multiple teams.
+            Set foundational standards for speed and adaptability in the sport.
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Jack Brabham -->
+      <article class="driver-card">
+        <img src="https://static01.nyt.com/images/2014/05/20/sports/Brabham-obit/Brabham-obit-superJumbo.jpg" alt="Jack Brabham">
+        <div class="driver-dropdown">
+          <div class="driver-name">Jack Brabham (Australia)</div>
+          <div class="driver-meta">3-time World Champion (1959, 1960, 1966)</div>
+          <div class="driver-description">
+            First driver to win championships as both driver and constructor.
+            Innovated as a driver-engineer, impacting car development significantly.
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Graham Hill -->
+      <article class="driver-card">
+        <img src="https://imsmuseum.org/wp-content/uploads/2018/05/Graham-Hill.png" alt="Graham Hill">
+        <div class="driver-dropdown">
+          <div class="driver-name">Graham Hill (UK)</div>
+          <div class="driver-meta">2-time World Champion (1962, 1968)</div>
+          <div class="driver-description">
+            British racing stalwart known for versatility and determination.
+            Symbolized the British heritage in motorsport.
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Jim Clark -->
+      <article class="driver-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/4f/Jim_Clark_in_1963_%28cropped%29.JPG" alt="Jim Clark">
+        <div class="driver-dropdown">
+          <div class="driver-name">Jim Clark (UK)</div>
+          <div class="driver-meta">2-time World Champion (1963, 1965)</div>
+          <div class="driver-description">
+            Known for smooth driving and great speed during the 1960s.
+            Embodied natural talent and racing purity.
+          </div>
+        </div>
+      </article>
+
+       <!-- 5. John Surtees -->
+      <article class="driver-card">
+        <img src="https://cdn.ferrari.com/cms/network/media/img/resize/5e3c17dba0c0080ad95531f1-ferrari-hero-surtees-cover-mob?width=768&height=1024" alt="John Surtees">
+        <div class="driver-dropdown">
+          <div class="driver-name">John Surtees (UK)</div>
+          <div class="driver-meta">1-time World Champion (1964)</div>
+          <div class="driver-description">
+            A unique dual-sport motorsport legend,
+            he's the only person to win world titles on both motorcycles and in Formula 1.
+          </div>
+        </div>
+      </article>      
+
+      <!-- 6. Jackie Stewart -->
+      <article class="driver-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/48/Anefo_922-5524_Jackie_Stewart%2C_Prins_Bernhard_Zandvoort_21.06.1969_crop.jpg" alt="Jackie Stewart">
+        <div class="driver-dropdown">
+          <div class="driver-name">Jackie Stewart (UK)</div>
+          <div class="driver-meta">3-time World Champion (1969, 1971, 1973)</div>
+          <div class="driver-description">
+            Motorsport safety pioneer with multiple titles.
+            Transformed driver safety and professionalism standards.
+          </div>
+        </div>
+      </article>
+
+      <!-- 7. Jochen Rindt -->
+      <article class="driver-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Rindt_at_1970_Dutch_Grand_Prix_%282C%29.jpg" alt="Jochen Rindt">
+        <div class="driver-dropdown">
+          <div class="driver-name">Jochen Rindt (Austria)</div>
+          <div class="driver-meta">World Champion (1970, posthumous)</div>
+          <div class="driver-description">
+            First and only posthumous F1 champion after a qualifying accident.
+            Catalyst for major motorsport safety reforms.
+          </div>
+        </div>
+      </article>
+
+      <!-- 8. Emerson Fittipaldi -->
+      <article class="driver-card">
+        <img src="https://www.f1-fansite.com/wp-content/uploads/2012/06/Emerson-Fittipaldi.jpg" alt="Emerson Fittipaldi">
+        <div class="driver-dropdown">
+          <div class="driver-name">Emerson Fittipaldi (Brazil)</div>
+          <div class="driver-meta">2-time World Champion (1972, 1974)</div>
+          <div class="driver-description">
+            First Latin American to win the F1 World Championship.
+            Broadened F1’s appeal in South America.
+          </div>
+        </div>
+      </article>
+
+      <!-- 9. Niki Lauda -->
+      <article class="driver-card">
+        <img src="https://www.f1-fansite.com/wp-content/uploads/2020/04/Niki_Lauda12-1-scaled.jpg" alt="Niki Lauda">
+        <div class="driver-dropdown">
+          <div class="driver-name">Niki Lauda (Austria)</div>
+          <div class="driver-meta">3-time World Champion (1975, 1977, 1984)</div>
+          <div class="driver-description">
+            Remarkable comeback from a near-fatal crash and later McLaren success.
+            Redefined resilience and technical excellence in racing.
+          </div>
+        </div>
+      </article>
+
+      <!-- 10. Mario Andretti -->
+      <article class="driver-card">
+        <img src="https://cdn.britannica.com/85/62085-050-004218C7/American-race-car-driver-Mario-Andretti-1970.jpg" alt="Mario Andretti">
+        <div class="driver-dropdown">
+          <div class="driver-name">Mario Andretti (USA)</div>
+          <div class="driver-meta">World Champion (1978)</div>
+          <div class="driver-description">
+            Versatile racer successful across multiple motorsport disciplines.
+            One of the few Americans to achieve F1 World Champion status.
+        </div>
+      </div>
+    </article>
+
+      <!-- 11. Alan Jones -->
+      <article class="driver-card">
+        <img src="https://www.f1-fansite.com/wp-content/uploads/2012/06/alan-jones-1977.jpg" alt="Alan Jones">
+        <div class="driver-dropdown">
+          <div class="driver-name">Alan Jones (Australia)</div>
+          <div class="driver-meta">World Champion (1980)</div>
+          <div class="driver-description">
+            Known for aggressive and uncompromising racing style.
+            Revitalized Australian presence in Formula 1.
+          </div>
+        </div>
+      </article>
+
+      <!-- 12. Nelson Piquet -->
+      <article class="driver-card">
+        <img src="https://m.media-amazon.com/images/M/MV5BMzUxZTE0NDQtZDc1Yy00NDZlLWIzY2UtZTVlZThkNzJiMzkzXkEyXkFqcGc@._V1_.jpg" alt="Nelson Piquet">
+        <div class="driver-dropdown">
+          <div class="driver-name">Nelson Piquet (Brazil)</div>
+          <div class="driver-meta">3-time World Champion (1981, 1983, 1987)</div>
+          <div class="driver-description">
+            Noted for strategic brilliance and technical talent.
+            One of the most clever and adaptable champions.
+          </div>
+        </div>
+      </article>
+
+      <!-- 13. Alain Prost -->
+      <article class="driver-card">
+        <img src="https://images.hgmsites.net/med/alain-prost_100383468_m.jpg" alt="Alain Prost">
+        <div class="driver-dropdown">
+          <div class="driver-name">Alain Prost (France)</div>
+          <div class="driver-meta">4-time World Champion (1985, 1986, 1989, 1993)</div>
+          <div class="driver-description">
+            Nicknamed “The Professor” for his analytical driving style.
+            Famous rivalry with Ayrton Senna shaped an era.
+          </div>
+        </div>
+      </article>
+
+      <!-- 14. Ayrton Senna -->
+      <article class="driver-card">
+        <img src="https://miro.medium.com/v2/resize:fit:1400/1*Kpr0O8zdShxaSnZMC2S01A.jpeg" alt="Ayrton Senna">
+        <div class="driver-dropdown">
+          <div class="driver-name">Ayrton Senna (Brazil)</div>
+          <div class="driver-meta">3-time World Champion (1988, 1990, 1991)</div>
+          <div class="driver-description">
+            Extraordinary rain driver and qualifying specialist.
+            Inspired millions and significantly influenced racing culture.
+          </div>
+        </div>
+      </article>
+
+      <!-- 15. Nigel Mansell -->
+      <article class="driver-card">
+        <img src="Nigel-Mansell.png" alt="Nigel Mansell">
+        <div class="driver-dropdown">
+          <div class="driver-name">Nigel Mansell (UK)</div>
+          <div class="driver-meta">World Champion (1992)</div>
+          <div class="driver-description">
+            Feared for his aggressive driving and overtaking skills.
+            Became a fan favorite with his fearless style.
+          </div>
+        </div>
+      </article>
+
+      <!-- 16. Michael Schumacher -->
+      <article class="driver-card">
+        <img src="https://cdn.britannica.com/44/101844-004-B96B8B22/Michael-Schumacher.jpg" alt="Michael Schumacher">
+        <div class="driver-dropdown">
+          <div class="driver-name">Michael Schumacher (Germany)</div>
+          <div class="driver-meta">7-time World Champion (1994, 1995, 2000–2004)</div>
+          <div class="driver-description">
+            Set unprecedented records for wins and championships.
+            Redefined professionalism and fitness levels in F1.
+          </div>
+        </div>
+      </article>
+
+      <!-- 17. Damon Hill -->
+      <article class="driver-card">
+        <img src="Damon Hill.png" alt="Damon Hill">
+        <div class="driver-dropdown">
+          <div class="driver-name">Damon Hill (UK)</div>
+          <div class="driver-meta">World Champion (1996)</div>
+          <div class="driver-description">
+            Maintained the British racing legacy after Senna and Prost.
+            Known for consistent performance and determination.
+          </div>
+        </div>
+      </article>
+
+      <!-- 18. Jacques Villeneuve -->
+      <article class="driver-card">
+        <img src="Jacques-Villeneuve.png" alt="Jacques Villeneuve">
+        <div class="driver-dropdown">
+          <div class="driver-name">Jacques Villeneuve (Canada)</div>
+          <div class="driver-meta">World Champion (1997)</div>
+          <div class="driver-description">
+            Noted for aggressive racing and outspoken personality.
+            Raised Canadian presence in Formula 1.
+          </div>
+        </div>
+      </article>
+
+      <!-- 19. Mika Häkkinen -->
+      <article class="driver-card">
+        <img src="Mika-Hakkinen.png" alt="Mika Häkkinen">
+        <div class="driver-dropdown">
+          <div class="driver-name">Mika Häkkinen (Finland)</div>
+          <div class="driver-meta">2-time World Champion (1998, 1999)</div>
+          <div class="driver-description">
+            Schumacher’s fiercest rival in the late 1990s.
+            Helped boost Formula 1’s popularity in Finland.
+          </div>
+        </div>
+      </article>
+
+
+      <!-- 20. Kimi Räikkönen -->
+      <article class="driver-card">
+        <img src="https://cdn.ferrari.com/cms/network/media/img/resize/5e3c68dc2949390ad1bece7e-ferrari-hero-raikkonen-cover-mob?width=768&height=1024" alt="Kimi Räikkönen">
+        <div class="driver-dropdown">
+          <div class="driver-name">Kimi Räikkönen (Finland)</div>
+          <div class="driver-meta">World Champion (2007)</div>
+          <div class="driver-description">
+            “The Iceman,” known for his calm and consistent racing style.
+            Longest-serving driver and fan favorite.
+          </div>
+        </div>
+      </article>
+
+      <!-- 21. Jenson Button -->
+      <article class="driver-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Jenson_Button_BRAWN_GP.jpg" alt="Jenson Button">
+        <div class="driver-dropdown">
+          <div class="driver-name">Jenson Button (UK)</div>
+          <div class="driver-meta">World Champion (2009)</div>
+          <div class="driver-description">
+            Master of wet conditions and technical finesse.
+            Known for strategic and smooth driving style.
+          </div>
+        </div>
+      </article>
+
+      <!-- 22. Sebastian Vettel -->
+      <article class="driver-card">
+        <img src="https://www.timeoutabudhabi.com/cloud/timeoutabudhabi/2021/10/13/vettel111510_5_base.jpg" alt="Sebastian Vettel">
+        <div class="driver-dropdown">
+          <div class="driver-name">Sebastian Vettel (Germany)</div>
+          <div class="driver-meta">4-time World Champion (2010–2013)</div>
+          <div class="driver-description">
+            Youngest World Champion of his time; Red Bull’s dominant force.
+            Defined the era with precision and dedication.
+          </div>
+        </div>
+      </article>
+
+      <!-- 23. Gilles Villeneuve -->
+      <article class="driver-card">
+        <img src="https://upload.wikimedia.org/wikipedia/id/f/fc/Gilles_Villeneuve_Ferrari.jpg" alt="Gilles Villeneuve">
+        <div class="driver-dropdown">
+          <div class="driver-name">Gilles Villeneuve (Canada)</div>
+          <div class="driver-meta">No World Championship</div>
+          <div class="driver-description">
+            Celebrated for reckless style and sheer daring.
+            Remains a legendary fan favorite.
+          </div>
+        </div>
+      </article>
+
+      <!-- 24. Jacques Laffite -->
+      <article class="driver-card">
+        <img src="Jacques-Laffite.png" alt="Jacques Laffite">
+        <div class="driver-dropdown">
+          <div class="driver-name">Jacques Laffite (France)</div>
+          <div class="driver-meta">No World Championship</div>
+          <div class="driver-description">
+            Consistent and respected competitor through the 1970s and 1980s.
+            Played a key role in the sport’s growth during his era.
+          </div>
+        </div>
+      </article>
+
+      <!-- 25. Sir Jackie Oliver -->
+      <article class="driver-card">
+        <img src="https://www.f1forgottendrivers.com/wp-content/uploads/300_Jackie-Oliver-British-racing-driver.-Vintage-photo.jpg" alt="Sir Jackie Oliver">
+        <div class="driver-dropdown">
+          <div class="driver-name">Sir Jackie Oliver (UK)</div>
+          <div class="driver-meta">No World Championship</div>
+          <div class="driver-description">
+            Respected driver and team leader in multiple racing series.
+            Significantly influenced motorsport beyond driving.
+    </section>
+  </main>
+
+  <script>
+    function toggleMenu() {
+        document.getElementById('navMenu').classList.toggle('active');
+    }
+  </script>
+</body>
+</html>

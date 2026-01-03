@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Driver Academies</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Montserrat", Arial, sans-serif;
+      background: #ffffffff;
+      color: #000000ff;
+      line-height: 1.7;
+    }
+
+    /* ===== NAVBAR - SAME AS WHAT-IS-F1 PAGE (REPLACED ONLY) ===== */
+    .navbar {
+        display: flex;
+        align-items: center;
+        background: #1a2039;      
+        padding: 0 15px;
+        height: 52px;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 35px;
+    }
+    .logo {
+        font-size: 1.3rem;
+        font-weight: 900;
+        letter-spacing: 1.5px;
+        color: #fff;
+        flex-shrink: 0;
+        text-decoration: none;
+    }
+    .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        padding: 4px;
+        margin-left: auto;
+    }
+    .hamburger span {
+        width: 22px;
+        height: 2.5px;
+        background: #fff;
+        margin: 2.5px 0;
+        transition: 0.3s;
+        border-radius: 2px;
+    }
+    .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+    }
+    .nav-item {
+        position: relative;
+        font-size: 0.92rem;
+        font-weight: 600;
+    }
+    .nav-link {
+        color: #fff;
+        text-decoration: none;
+        padding: 8px 10px;
+        border-radius: 6px;
+        transition: background 0.22s;
+    }
+    .nav-link:hover { 
+        background: #1a2039; 
+    }
+    .dropdown {
+        display: none;
+        position: absolute;
+        left: 0;
+        top: 100%;
+        min-width: 150px;
+        max-height: 60vh;
+        overflow-y: auto;
+        background: #ffffff;
+        border-radius: 0 0 10px 10px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.18);
+        padding: 4px 0;
+    }
+    .nav-item:hover .dropdown,
+    .nav-item:focus-within .dropdown {
+        display: block;
+    }
+    .dropdown-link {
+        display: block;
+        color: #000000;
+        padding: 5px 12px;
+        text-decoration: none;
+        font-size: 0.88em;
+        transition: background 0.15s;
+    }
+    .dropdown-link:hover {
+        background: #f2f2f2;
+        color: #e21b3c;
+    }
+    .nav-item:last-child .dropdown {
+        left: auto;
+        right: 0;
+        top: 100% !important;
+        border-radius: 0 0 10px 10px !important;
+    }
+
+    /* MOBILE */
+    @media (max-width: 900px) {
+        .hamburger { display: flex; }
+        .nav-menu {
+            position: fixed;
+            top: 52px;
+            left: 0;
+            width: 100vw;
+            height: calc(100vh - 52px);
+            background: rgba(10,15,26,0.95);
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 0;
+            padding: 20px 0;
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+            z-index: 1001;
+        }
+        .nav-menu.active { transform: translateY(0); }
+        .nav-item { width: 90%; text-align: center; }
+        .nav-link { display: block; padding: 15px; font-size: 1.1rem; }
+        .dropdown {
+            position: static;
+            width: 100%;
+            max-height: none;
+            background: #ffffff;
+            box-shadow: none;
+            border-radius: 0;
+        }
+        .dropdown-link {
+            color: #000000;
+        }
+        .navbar {
+            padding: 0 12px;
+        }
+    }
+
+    /* ===== ALL PAGE CONTENT UNCHANGED BELOW ===== */
+    /* PAGE WRAPPER */
+    .wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 16px 60px;
+    }
+
+    /* TITLES WITH RED UNDERLINE */
+    .page-title,
+    .section-title {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 22px;
+      position: relative;
+      display: inline-block;
+    }
+    .page-title::after,
+    .section-title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 80px;
+      height: 3px;
+      background: #e21b3c;
+      border-radius: 999px;
+    }
+
+    .intro-text {
+      margin-top: 22px;
+      margin-bottom: 36px;
+      color: #000000ff;
+      font-size: 0.98rem;
+      max-width: 900px;
+    }
+
+    /* SECTION LAYOUT: IMAGE + TEXT */
+    .section-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+    .section-text h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #000000ff;
+      margin-bottom: 6px;
+    }
+    .section-text p {
+      font-size: 0.95rem;
+      color: #000000ff;
+      margin-bottom: 10px;
+    }
+    .section-text p:last-child { margin-bottom: 0; }
+
+    .section-image {
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffffff;
+      cursor: pointer;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.65);
+    }
+    .section-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+    .section-image:hover img {
+      transform: scale(1.03);
+      filter: brightness(0.9);
+    }
+
+    @media (max-width: 800px) {
+      .section-block { grid-template-columns: 1fr; }
+    }
+
+    /* IMAGE MODAL (CLICK TO POP UP) */
+    .image-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      z-index: 9999;
+    }
+    .modal-image {
+      max-width: 90%;
+      max-height: 80%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.9);
+    }
+    .modal-caption {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #f5f5f5;
+      font-size: 0.95rem;
+      text-align: center;
+      max-width: 650px;
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 28px;
+      font-size: 32px;
+      color: #ffffff;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR - UPDATED TO MATCH WHAT-IS-F1 (ONLY CHANGE) -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">F1 Guide</a>
+    <div class="nav-menu" id="navMenu">
+      <div class="nav-item">
+        <a href="#" class="nav-link">About F1</a>
+        <div class="dropdown">
+          <a href="what-is-formula1.html" class="dropdown-link">What is Formula 1</a>
+          <a href="History-of-F1.html" class="dropdown-link">History of F1</a>
+          <a href="F1-glossary.html" class="dropdown-link">F1 Glossary</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#" class="nav-link">Teams And Drivers</a>
+        <div class="dropdown">
+          <a href="2025-constructors.html" class="dropdown-link">2025 Constructors Championship</a>
+          <a href="Current-drivers.html" class="dropdown-link">Current Drivers</a>
+          <a href="Notable-past-drivers.html" class="dropdown-link">Notable Past Drivers</a>
+          <a href="Driver-academies.html" class="dropdown-link">Driver Academies</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#" class="nav-link">Cars and Technology</a>
+        <div class="dropdown">
+          <a href="Car-designs-and-innovations.html" class="dropdown-link">Car Design and Innovations</a>
+          <a href="Power-units-and-aerodynamics.html" class="dropdown-link">Power Units & Aerodynamics</a>
+          <a href="Technical-rules.html" class="dropdown-link">Technical Rules</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#" class="nav-link">Tires</a>
+        <div class="dropdown">
+          <a href="Tire-types-and-compounds.html" class="dropdown-link">Tire Types and Compounds</a>
+          <a href="Tire-rules-and-allocations.html" class="dropdown-link">Tire Rules and Allocations</a>
+          <a href="Tire-strategy.html" class="dropdown-link">Tire Strategy</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#" class="nav-link">Race and Circuits</a>
+        <div class="dropdown">
+          <a href="Race-calender.html" class="dropdown-link">Race Calendar</a>
+          <a href="GP-circuits.html" class="dropdown-link">GP Circuits</a>
+          <a href="Notable-races-and-moments.html" class="dropdown-link">Notable Races and Moments</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#" class="nav-link">How F1 Works</a>
+        <div class="dropdown">
+          <a href="Race-formats-and-scoring.html" class="dropdown-link">Race Formats and Scoring</a>
+          <a href="Qualifying-&-sprint-races.html" class="dropdown-link">Qualifying & Sprint Races</a>
+          <a href="Race-flags-and-signals.html" class="dropdown-link">Race Flags and Signals</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#" class="nav-link">Fan Zone</a>
+        <div class="dropdown">
+          <a href="How-to-watch-and-attend.html" class="dropdown-link">How to Watch and Attend</a>
+          <a href="Fan-clubs-and-experiences.html" class="dropdown-link">Fan Clubs and Experiences</a>
+          <a href="Trivia-and-fun-facts.html"dropdown-link">Trivia and Fun Facts</a>
+          <a href="Scrapbook.html" class="dropdown-link">Scrapbook</a>
+        </div>
+      </div>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <!-- ALL YOUR PAGE CONTENT UNCHANGED -->
+  <main class="wrapper">
+    <h1 class="page-title">Driver Academies</h1>
+    <!-- INTRODUCTION -->
+    <p class="intro-text">
+      Driver academies are structured programs run by Formula 1 teams and motorsport organizations to
+      identify, train, and support young drivers as they move through junior categories toward Formula 1
+      or other top racing series. These programs combine financial backing, professional coaching, and
+      mentorship to build technical skill, physical fitness, and mental resilience for competing at the
+      highest levels of motorsport.
+    </p>
+
+    <!-- MAJOR F1 TEAM ACADEMIES -->
+    <h2 class="section-title">Major Formula 1 Team Academies</h2>
+
+    <section class="section-block">
+      <div class="section-text">
+        <h3>Red Bull Junior Team</h3>
+        <p>
+          Founded in 2001, the Red Bull Junior Team is known for developing young talent and promoting
+          drivers into Red Bull Racing or its sister team, Racing Bulls. Notable graduates include
+          Sebastian Vettel, Max Verstappen, Daniel Ricciardo, and Pierre Gasly.
+        </p>
+        <p>
+          The program supports drivers from karting through Formula 3 with technical coaching,
+          simulator training, and performance analysis, creating a direct path toward F1 seats.
+        </p>
+      </div>
+      <div class="section-image" onclick="openModal(this)">
+        <img src="https://www.thepitcrewonline.net/wp-content/uploads/2019/08/AP-1ZSWN1FN11W11_news.jpg" alt="Juri Vips celebrating victory at the Red Bull Ring">
+      <span>Juri Vips celebrating victory at the Red Bull Ring</span>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-image" onclick="openModal(this)">
+        <img src="https://scontent-atl3-2.xx.fbcdn.net/v/t1.6435-9/67473184_2829124123783860_5218667370976903168_n.jpg?stp=dst-jpg_s590x590_tt6&_nc_cat=102&ccb=1-7&_nc_sid=833d8c&_nc_ohc=ONefdEQvuMoQ7kNvwEg3ocB&_nc_oc=Adn_TYWotO_YGcc2CD8mBdBenUOjCSNKqjWHOhe7RXeV_hMo51KDzKFQrI5GiUnF_tOZ5YSRM-a7l0v8TNkvJy4f&_nc_zt=23&_nc_ht=scontent-atl3-2.xx&_nc_gid=V7toc--jpMis5D44MV8TAA&oh=00_Aflyc1eEGekRnTlXUyCmiT4rZGrChv3t0w7n_OniiT8n6Q&oe=695C1D4C" alt="Mick Schumacher with his first win in F2">
+      <span>Mick Schumacher with his first win in F2</span>
+      </div>
+      <div class="section-text">
+        <h3>Ferrari Driver Academy</h3>
+        <p>
+          Established in 2009, the Ferrari Driver Academy nurtures talent for Scuderia Ferrari by
+          offering financial support, world‑class training, and structured progression through junior
+          formulas. Graduates include Charles Leclerc, Mick Schumacher, and Arthur Leclerc.
+        </p>
+        <p>
+          The academy focuses on complete development, combining on‑track performance with fitness,
+          media skills, and representing Ferrari’s values on and off the circuit.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-text">
+        <h3>Mercedes Junior Team</h3>
+        <p>
+          The Mercedes Junior Team, launched in 2014, has guided drivers such as George Russell and
+          Esteban Ocon toward F1. The program blends coaching, physical preparation, and extensive
+          simulator work with steady steps through karting, Formula 3, and Formula 2.
+        </p>
+
+        <h3>McLaren Driver Development Programme</h3>
+        <p>
+          McLaren’s program, dating back to 1998, has supported prospects like Lando Norris and Oscar
+          Piastri. Drivers receive year‑by‑year mentoring through categories such as Formula 4, Formula 3,
+          and Formula 2, helping them navigate contracts, teams, and championship goals.
+        </p>
+      </div>
+      <div class="section-image" onclick="openModal(this)">
+        <img src="https://mclaren.bloomreach.io/delivery/resources/content/gallery/mclaren-racing/formula-1/2025/editorial/ddp/explainer/martiunius-324.jpg" alt="Mercedes and McLaren junior drivers in the paddock">
+      <span>McLaren junior Martinius Stenshorne takes victory on the streets of Monaco.</span>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-image" onclick="openModal(this)">
+        <img src="https://images.ps-aws.com/c?url=https%3A%2F%2Fd3cm515ijfiu6w.cloudfront.net%2Fwp-content%2Fuploads%2F2023%2F05%2F01104449%2F2023-f1-academy-planetf1.jpg" alt="The 2023 F1 Academy line up. Austria, April 2023.">
+      <span>The 2023 F1 Academy line up. Austria, April 2023.</span>
+      </div>
+      <div class="section-text">
+        <h3>Alpine Academy</h3>
+        <p>
+          Evolving from Renault’s 2002 program, the Alpine Academy supports young drivers from karting
+          through Formula 4, Formula 3, and Formula 2. It focuses on long‑term career management and a
+          clear route into the Alpine F1 team or other top‑level seats.
+        </p>
+
+        <h3>Women’s F1 Academy</h3>
+        <p>
+          Launched in 2022, the women’s F1 Academy aims to increase female participation by developing
+          talented female karting and junior category racers. It offers targeted training, mentorship,
+          and race opportunities that can lead toward Formula 1 and other professional series.
+        </p>
+      </div>
+    </section>
+
+    <!-- OTHER DEVELOPMENT PROGRAMS -->
+    <h2 class="section-title">Other Driver Development Programs</h2>
+
+    <section class="section-block">
+      <div class="section-text">
+        <p>
+          The FIA Young Driver Excellence Academy is a global initiative that brings together promising
+          young racers for physical, psychological, and technical training. It promotes high standards of
+          performance and safety across many disciplines.
+        </p>
+        <p>
+          National and regional karting academies act as essential entry points into motorsport. They
+          foster grassroots talent and prepare drivers for progression into junior formulas and, later,
+          recruitment by top‑level academies.
+        </p>
+      </div>
+      <div class="section-image" onclick="openModal(this)">
+        <img src="https://res.cloudinary.com/prod-f2f3/ar_16:9,c_fill,dpr_1.0,f_auto,g_auto,h_563,w_1000/v1/FA/Global/events%20and%20opportunities/Lids_-__F1_Academy_-_Round_6_-_Qatar_-_2024_-_lids_harper-0124" alt="Champions of the future academy program">
+      <span>Champions of the future academy program</span>
+      </div>
+    </section>
+
+    <!-- JUNIOR PATHWAY -->
+    <h2 class="section-title">Junior Racing Categories as Pathways</h2>
+
+    <section class="section-block">
+      <div class="section-image" onclick="openModal(this)">
+        <img src="https://www.motorsportprospects.com/wp-content/uploads/2024/10/FIA_Pyramid.webp" alt="Pathway from karting to F4, F3, and F2">
+      <span>Pathway from karting to F4, F3, and F2"</span>
+      </div>
+      <div class="section-text">
+        <p>
+          The typical pathway to Formula 1 starts in karting, where almost all professional drivers learn
+          core racecraft, race starts, and close‑quarters battling.
+        </p>
+        <p>
+          Drivers then move into Formula 4 to experience their first single‑seater cars, followed by
+          Formula 3, which provides a highly competitive proving ground and deeper technical learning.
+          Formula 2 sits just below F1, using powerful cars and long seasons that prepare drivers for
+          the intensity of the top category.
+        </p>
+        <p>
+          Outstanding results in Formula 4, Formula 3, and especially Formula 2 often trigger academy
+          contracts, testing roles, or even direct Formula 1 opportunities.
+        </p>
+      </div>
+    </section>
+
+    <!-- DEVELOPMENT & PROMOTION -->
+    <h2 class="section-title">Process of Development and Promotion</h2>
+
+    <section class="section-block">
+      <div class="section-text">
+        <p>
+          Drivers are usually scouted from karting and early single‑seater championships, then offered
+          academy support in the form of funding, coaching, and mentoring. Once inside a program, they
+          follow tailored plans through categories that match their experience and results.
+        </p>
+        <p>
+          Progression is based on constant evaluation: race results, simulator performance, feedback to
+          engineers, fitness metrics, and media readiness. The top performers earn F1 testing, reserve
+          roles, or full‑time race seats with junior or partner teams.
+        </p>
+      </div>
+      <div class="section-image" onclick="openModal(this)">
+        <img src="https://res.cloudinary.com/prod-f2f3/ar_16:9,c_fill,dpr_1.0,f_auto,g_auto,h_563,w_1000/v1/FA/Global/articles/2025/01_January/GettyImages-2148932650" alt="Engineer reviewing data with young driver">
+      <span>Engineer reviewing data with young driver</span>
+      </div>
+    </section>
+
+    <!-- CHALLENGES & FUTURE -->
+    <h2 class="section-title">Challenges and the Future</h2>
+
+    <section class="section-block">
+      <div class="section-image" onclick="openModal(this)">
+        <img src="https://img.redbull.com/images/c_crop,x_0,y_0,h_1867,w_2800/c_fill,w_800,h_539/q_auto,f_auto/redbullcom/2021/2/22/ggmvewjviry55lgsd59v/liam-lawson-simulator" alt="Liam Lawson using his simulator to train"">
+      <span>Liam Lawson using his simulator to train</span>
+      </div>
+      <div class="section-text">
+        <p>
+          Academy drivers face intense mental and physical pressure from a young age, and high costs in
+          junior categories still limit access for many talented racers. There is ongoing debate about
+          how inclusive and diverse academy recruitment truly is.
+        </p>
+        <p>
+          Looking ahead, driver academies are using more virtual reality tools, advanced data analytics,
+          and specialist mental coaching. Programs focused on gender diversity and new regions aim to
+          open motorsport to wider talent pools all over the world.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- IMAGE MODAL (UNCHANGED) -->
+  <div class="image-modal" id="imageModal" onclick="closeModal(event)">
+    <span class="modal-close" onclick="closeModal(event)">&times;</span>
+    <img class="modal-image" id="modalImg" alt="">
+    <div class="modal-caption" id="modalCaption"></div>
+  </div>
+
+  <!-- SCRIPTS (navbar toggle added, your modal scripts unchanged) -->
+  <script>
+    function toggleMenu() {
+      document.getElementById('navMenu').classList.toggle('active');
+    }
+
+    function openModal(card) {
+      const img = card.querySelector('img');
+      const modal = document.getElementById('imageModal');
+      const modalImg = document.getElementById('modalImg');
+      const modalCaption = document.getElementById('modalCaption');
+
+      modal.style.display = 'block';
+      modalImg.src = img.src;
+      modalImg.alt = img.alt;
+      modalCaption.textContent = img.alt;
+    }
+
+    function closeModal(event) {
+      event.stopPropagation();
+      const modal = document.getElementById('imageModal');
+      modal.style.display = 'none';
+    }
+  </script>
+</body>
+</html>

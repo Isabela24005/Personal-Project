@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>F1 Miscellaneous - Scrapbook</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: "Montserrat", Arial, sans-serif;
+            background: linear-gradient(135deg, #fdf8f0 0%, #f5f2ed 100%);
+            color: #333;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            align-items: center;
+            background: #1a2039;
+            padding: 0 40px;
+            height: 64px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #ffffff;
+            text-decoration: none;
+        }
+        .back-scrapbook {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+        .back-scrapbook:hover { background: rgba(0,0,0,0.2); }
+        .nav-menu { margin-left: auto; }
+
+        /* PAGE HEADER */
+        .page-header {
+            text-align: center;
+            padding: 50px 20px 40px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-header::before {
+            content: '⭐';
+            position: absolute;
+            font-size: 7rem;
+            top: -40px;
+            right: -40px;
+            opacity: 0.12;
+        }
+        .page-title {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+        .page-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        /* MAIN LAYOUT */
+        .layout {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px 60px;
+            display: grid;
+            grid-template-columns: minmax(0, 3fr) minmax(260px, 1fr);
+            gap: 32px;
+        }
+        @media (max-width: 950px) {
+            .layout { grid-template-columns: 1fr; }
+        }
+
+        /* MISC GRID - 24 CARDS (6 rows x 4 cards) */
+        .misc-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+        .misc-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            justify-content: center;
+        }
+        .misc-card {
+            flex: 0 0 230px;
+            max-width: 240px;
+            background: linear-gradient(145deg, #fdfdfd 0%, #f9f7f4 100%);
+            border-radius: 18px;
+            padding: 18px 16px 16px;
+            box-shadow:
+                0 10px 24px rgba(0,0,0,0.12),
+                0 3px 10px rgba(139,92,246,0.15),
+                inset 0 1px 0 rgba(255,255,255,0.9);
+            border: 2px solid transparent;
+            cursor: pointer;
+            position: relative;
+            transform: rotate(var(--r, -1.8deg));
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .misc-card:nth-child(4n+1) { --r: -1.2deg; }
+        .misc-card:nth-child(4n+2) { --r: 1.4deg; }
+        .misc-card:nth-child(4n+3) { --r: -2.3deg; }
+        .misc-card:nth-child(4n+4) { --r: 2deg; }
+        .misc-card:hover {
+            transform: translateY(-8px) rotate(0deg) scale(1.03);
+            box-shadow:
+                0 22px 40px rgba(0,0,0,0.2),
+                0 8px 20px rgba(139,92,246,0.3);
+            border-color: rgba(139,92,246,0.5);
+        }
+
+        /* Match other scrapbook image sizing & hover */
+        .misc-photo {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border: 3px solid #fff;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+            cursor: pointer;
+            transition: transform 0.25s ease, filter 0.25s ease;
+        }
+        .misc-photo:hover {
+            transform: scale(1.05);
+            filter: brightness(0.9);
+        }
+
+        .misc-title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #8b5cf6;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+        .misc-text {
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.55;
+        }
+        .tape {
+            position: absolute;
+            top: -8px;
+            left: 24px;
+            width: 52px;
+            height: 15px;
+            background: linear-gradient(45deg, #fce7f3, #e5e7eb);
+            border-radius: 6px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+            transform: rotate(-6deg);
+        }
+        .tape-right {
+            left: auto;
+            right: 24px;
+            transform: rotate(6deg);
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            background: #fff;
+            border-radius: 18px;
+            padding: 20px 18px 22px;
+            box-shadow:
+                0 12px 30px rgba(0,0,0,0.12),
+                inset 0 1px 0 rgba(255,255,255,0.9);
+            border: 2px solid rgba(0,0,0,0.04);
+            position: sticky;
+            top: 80px;
+            align-self: start;
+        }
+        .sidebar-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #8b5cf6;
+            margin-bottom: 10px;
+        }
+        .sidebar-section {
+            margin-bottom: 18px;
+        }
+        .sidebar-section h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: #333;
+        }
+        .sidebar-section p {
+            font-size: 0.88rem;
+            color: #555;
+            line-height: 1.5;
+        }
+        .sidebar-list {
+            list-style: none;
+            margin-top: 6px;
+        }
+        .sidebar-list li {
+            font-size: 0.88rem;
+            margin-bottom: 4px;
+            padding-left: 10px;
+            position: relative;
+        }
+        .sidebar-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #8b5cf6;
+            font-size: 0.8rem;
+        }
+
+        /* MODAL (same style as other pages) */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+        }
+        .modal.open { display: flex; }
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+            text-align: center;
+        }
+        .modal-content img {
+            max-width: 100%;
+            max-height: 80vh;
+            display: block;
+            border-radius: 10px;
+            margin: 0 auto;
+        }
+        .modal-close {
+            position: absolute;
+            top: -32px;
+            right: 0;
+            color: #ffffff;
+            font-size: 1.6rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .modal-caption {
+            margin-top: 8px;
+            color: #fff;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            .misc-card { flex: 0 0 100%; max-width: 320px; }
+            .navbar { padding: 0 15px; }
+            .logo-section { gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo-section">
+            <a href="index.html" class="logo">F1 Guide</a>
+            <a href="Scrapbook.html" class="back-scrapbook">← Back to Scrapbook</a>
+        </div>
+        <div class="nav-menu"></div>
+    </nav>
+
+    <!-- HEADER -->
+    <header class="page-header">
+        <h1 class="page-title">Miscellaneous Moments</h1>
+        <p class="page-subtitle">Random F1 bits that don't fit anywhere else, but are too cool to leave out</p>
+    </header>
+
+    <!-- MAIN LAYOUT -->
+    <main class="layout">
+        <!-- LEFT: MISC GRID - 24 CARDS TOTAL -->
+        <section class="misc-grid">
+            <!-- ROW 1 -->
+            <div class="misc-row">
+                <article class="misc-card">
+                    <div class="tape"></div>
+                    <img src="https://i.ebayimg.com/images/g/GIUAAeSwaXxpSAVz/s-l1200.webp" alt="Old race programmes and tickets from classic Grands Prix." class="misc-photo">
+                    <div class="misc-title">Old Programmes</div>
+                    <p class="misc-text">Old race programmes and tickets from classic Grand Prix.</p>
+                </article>
+                <article class="misc-card">
+                    <div class="tape tape-right"></div>
+                    <img src="https://uploads.teachablecdn.com/attachments/6ZOAoYytRlNnm0S1AiVk_7C8F14D3-882A-408A-AC65-F5B6DA9CB0DE.JPG" alt="Collection of special paddock and guest passes." class="misc-photo">
+                    <div class="misc-title">Pass Collection</div>
+                    <p class="misc-text">Collection of special paddock and guest passes.</p>
+                </article>
+                <article class="misc-card">
+                    <div class="tape"></div>
+                    <img src="https://preview.redd.it/k6jgp8rzkap51.jpg?width=640&crop=smart&auto=webp&s=04eb7f500c82b818323960275c82aabacc0e26d2" alt="Shelf of tiny helments from favourite drivers." class="misc-photo">
+                    <div class="misc-title">Mini Helmets</div>
+                    <p class="misc-text">Shelf of tiny helmets from favourite drivers.</p>
+                </article>
+                <article class="misc-card">
+                    <div class="tape tape-right"></div>
+                    <img src="https://i.redd.it/after-2-5-years-ive-completed-collecting-80-of-f1-world-v0-wyfk5h7yoo1a1.jpg?width=6936&format=pjpg&auto=webp&s=3e770386b16e43bfc09cb6646f7514d99a22160e" alt="Scale models of legendary cars lined up." class="misc-photo">
+                    <div class="misc-title">Model Cars</div>
+                    <p class="misc-text">Scale models of legendary cars lined up.</p>
+                </article>
+            </div>
+
+            <!-- ROW 2 -->
+            <div class="misc-row">
+                <article class="misc-card">
+                    <div class="tape"></div>
+                    <img src="https://www.formulaonestuff.com/resources/f1%20grand%20prix%20driver%20helmet%20signed%20f1%20posters.jpeg?timestamp=1676000845082" alt="Signed posters of F1 driver's helments." class="misc-photo">
+                    <div class="misc-title">Signed Helment Posters</div>
+                    <p class="misc-text">Signed posters of F1 driver's helment.</p>
+                </article>
+                <article class="misc-card">
+                    <div class="tape tape-right"></div>
+                    <img src="Gilles Villenuve.png" alt="Gilles Villenuve's 1982 race jacket." class="misc-photo">
+                    <div class="misc-title">Vintage race jacket</div>
+                    <p class="misc-text">Gilles Villenuve's 1982 race jacket</p>
+                </article>
+                <article class="misc-card">
+                    <div class="tape"></div>
+                    <img src="https://www.gearpatrol.com/wp-content/uploads/sites/2/2020/09/img-8304-jpg-1600792106-jpg.webp" alt="F1 simulator racing cockpit " class="misc-photo">
+                    <div class="misc-title">Sim Setup</div>
+                    <p class="misc-text">F1 simulator racing cockpit.</p>
+                </article>
+                <article class="misc-card">
+                    <div class="tape tape-right"></div>
+                    <img src="Lanyard wall.png" alt="Every lanyard is a memory from a race weekend." class="misc-photo">
+                    <div class="misc-title">Lanyard Wall</div>
+                    <p class="misc-text">Every lanyard is a memory from a race weekend.</p>
+                </article>
+            </div>
+
+            <!-- ROW 3 -->
+            <div class="misc-row">
+                <article class="misc-card">
+                    <div class="tape"></div>
+                    <img src="https://i.redd.it/yqewjrfk71w71.jpg" alt="Lap charts, predictions and scribbles made during races." class="misc-photo">
+                    <div class="misc-title">Race Notes</div>
+                    <p class="misc-text">Lap charts, predictions and scribbles made during races.</p>
+                </article>
+                <article class="misc-card">
+                    <div class="tape tape-right"></div>
+                    <img src="https://images.lifestyleasia.com/wp-content/uploads/sites/6/2025/09/19171141/Town-Restaurant-Fuel-Up-Brunch-1293x900.jpeg" alt="Track food options at the Singapore Grand Prix." class="misc-photo">
+                    <div class="misc-title">Track Food</div>
+                    <p class="misc-text">Track food options at the Singapore Grand Prix.</p>
+                </article>
+                <article class="misc-card">
+                    <div class="tape"></div>
+                    <img src="https://i.pinimg.com/736x/80/e8/2a/80e82a013772e98e4e86ce88641cb8ce.jpg" alt="Chicane, Apex,- your own race lingo cheet sheet." class="misc-photo">
+                    <div class="misc-title">F1 Lingo Page</div>
+                    <p class="misc-text">Chicane, Apex, – your own race lingo cheat sheet.</p>
+                </article>
+                <article class="misc-card">
+                    <div class="tape tape-right"></div>
+                    <img src="Race art.jpg" alt="Sketches of previous F1 cars." class="misc-photo">
+                    <div class="misc-title">Tech Doodles</div>
+                    <p class="misc-text">Sketches of previous F1 cars.</p>
+                </article>
+            </div>
+
+            <!-- ROW 4 -->
+            <div class="misc-row">
+                <article class="misc-card">
+                    <div class="tape"></div>
+                    <img src="Race setup.png" alt="Race-watch basement setup." class="misc-photo">
+                    <div class="misc-title">Race Day Setup</div>
+                    <p class="misc-text">Race-watch basement setup.</p>
+                </article>
+                <article class="misc-card">
+                    <div class="tape tape-right"></div>
+                    <img src="https://i.ebayimg.com/images/g/mT0AAeSw1etonOCn/s-l400.jpg" alt="Lewis Hamilton and Charles Leclerc signed F1 card." class="misc-photo">
+                    <div class="misc-title">Autograph</div>
+                    <p class="misc-text">Lewis Hamilton and Charles Leclerc signed F1 card.</p>
+                </article>
+                <article class="misc-card">
+                    <div class="tape"></div>
+                    <img src="https://i.pinimg.com/1200x/98/98/6e/98986e7da3a7b1b6b6033712e5a67092.jpg" alt="Fan art inspired by Ayrton Senna." class="misc-photo">
+                    <div class="misc-title">Fan Art</div>
+                    <p class="misc-text">Fan art inspired by Ayrton Senna.</p>
+                </article>
+                <article class="misc-card">
+                    <div class="tape tape-right"></div>
+                    <img src="https://i.pinimg.com/736x/72/4d/18/724d18b795e95d32d821ea6cc43ab16d.jpg" alt="Scrapbook pages of individual F1 drivers" class="misc-photo">
+                    <div class="misc-title">Scrapbooking</div>
+                    <p class="misc-text">Scrapbook pages of individual F1 drivers.</p>
+                </article>
+            </div>
+
+            <!-- ROW 5 -->
+            <div class="misc-row">
+                <article class="misc-card">
+                    <div class="tape"></div>
+                    <img src="https://external-preview.redd.it/started-collecting-formula-1-and-other-motorsports-caps-a-v0-R_eT3JoIKLWeOQoZZ-c-_9EzogTNr1eGG7sPbtgr_O0.jpg?auto=webp&s=9f19b5bda2d25937ce60caa9960bf52a1f46bd14" alt="A collection of different drivers hats through the years." class="misc-photo">
+                    <div class="misc-title">Hat Collection</div>
+                    <p class="misc-text">A collection of different drivers hats through the years.</p>
+                </article>
+                <article class="misc-card">
+                    <div class="tape tape-right"></div>
+                    <img src="https://i.ebayimg.com/images/g/5XMAAOSwjqtlKdz-/s-l400.jpg" alt="Race day parking pass for the United States GP" class="misc-photo">
+                    <div class="misc-title">Parking Pass</div>
+                    <p class="misc-text">Race day parking pass for the United States GP.</p>
+                </article>
+                <article class="misc-card">
+                    <div class="tape"></div>
+                    <img src="https://i.ebayimg.com/images/g/EKUAAOSwYxtnzj0t/s-l400.png" alt="Limited Max Verstappen & Sergio Perez Japan Redbull cans." class="misc-photo">
+                    <div class="misc-title">Limited</div>
+                    <p class="misc-text">Limited Max Verstappen & Sergio Perez Japan Redbull cans.</p>
+                </article>
+                <article class="misc-card">
+                    <div class="tape tape-right"></div>
+                    <img src="Keychains.png" alt="Handmade F1 keychains" class="misc-photo">
+                    <div class="misc-title">DIY</div>
+                    <p class="misc-text">Handmade F1 keychains.</p>
+                </article>
+            </div>
+
+            <!-- ROW 6 -->
+            <div class="misc-row">
+                <article class="misc-card">
+                    <div class="tape"></div>
+                    <img src="https://i.redd.it/topps-f1-chrome-quali-box-v0-ybi3cagt9cse1.jpg?width=3823&format=pjpg&auto=webp&s=d6fba0d2545b1d4d86adb1948c35427c7bdd53bd" alt="Driver trading card collections." class="misc-photo">
+                    <div class="misc-title">Card</div>
+                    <p class="misc-text">Driver trading card collection.</p>
+                </article>
+                <article class="misc-card">
+                    <div class="tape tape-right"></div>
+                    <img src="https://i.pinimg.com/736x/9e/54/6d/9e546d2c41fc4d87389d0e2f8d1379a3.jpg" alt="Fans make bracelets with their favorite F1 phrases." class="misc-photo">
+                    <div class="misc-title">Bracelets</div>
+                    <p class="misc-text">Fans make bracelets with their favorite F1 phrases.</p>
+                </article>
+                <article class="misc-card">
+                    <div class="tape"></div>
+                    <img src="https://www.rollingstone.com/wp-content/uploads/2025/06/F1-Romance-Grows.jpg?w=1581&h=1054&crop=1" alt="Fan signs the camera can't miss." class="misc-photo">
+                    <div class="misc-title">Signs</div>
+                    <p class="misc-text">Fan signs the camera can't miss.</p>
+                </article>
+                <article class="misc-card">
+                    <div class="tape tape-right"></div>
+                    <img src="Kid fans.webp" alt="Little kids dressed up as their favorite F1 driver." class="misc-photo">
+                    <div class="misc-title">Race Dreams</div>
+                    <p class="misc-text">Little kids dressed up as their favorite F1 driver.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- RIGHT: NEW SIDEBAR CONTENT -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-title">About This Page</div>
+                <p>Your scrapbook's treasure chest - random F1 gems, oddities, and "just because" memories that make the collection complete.</p>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Miscellaneous Traditions</h4>
+                <ul class="sidebar-list">
+                    <li>Saving every race wristband</li>
+                    <li>Collecting mini helments by era</li>
+                    <li>Landyard wall from every GP</li>
+                    <li>Ticket stub shadow box</li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Collector Goals</h4>
+                <ul class="sidebar-list">
+                    <li>"One model car per champion</li>
+                    <li>Every circuit's race poster</li>
+                    <li>Complete lanyard collection</li>
+                    <li>Signed Sharpie collection</li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Miscellaneous Fact </h4>
+                <p>Some collectors have memorabilia spanning 50+ years of F1 history!</p>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Pro tips</h4>
+                <p>Photograph flat items before scrapbooking. Use checkered washi tape borders. Keep a "mystery box" for random finds!</p>
+            </div>
+        </aside>
+    </main>
+
+    <!-- MODAL -->
+    <div class="modal" id="imageModal">
+        <div class="modal-content">
+            <span class="modal-close" id="modalClose">&times;</span>
+            <img src="" alt="Full view" id="modalImg">
+            <div id="modalCaption" class="modal-caption"></div>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImg');
+        const modalCaption = document.getElementById('modalCaption');
+        const modalClose = document.getElementById('modalClose');
+
+        // click any .misc-photo to open modal
+        document.querySelectorAll('.misc-photo').forEach(img => {
+            img.addEventListener('click', () => {
+                modalImg.src = img.src;
+                modalCaption.textContent = img.alt;
+                modal.classList.add('open');
+            });
+        });
+
+        modalClose.addEventListener('click', () => {
+            modal.classList.remove('open');
+            modalImg.src = '';
+            modalCaption.textContent = '';
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('open');
+                modalImg.src = '';
+                modalCaption.textContent = '';
+            }
+        });
+    </script>
+</body>
+</html>

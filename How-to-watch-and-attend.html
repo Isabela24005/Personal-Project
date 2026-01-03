@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>How to Watch and Attend</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Montserrat", Arial, sans-serif;
+      background: #ffffffff;
+      color: #000000ff;
+      line-height: 1.7;
+    }
+
+    /* NAVBAR - EXACT SAME AS REFERENCE */
+    .navbar {
+      display: flex;
+      align-items: center;
+      background: #1a2039;
+      padding: 0 15px;
+      height: 52px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 35px;
+    }
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: #fff;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      padding: 4px;
+      margin-left: auto;
+    }
+    .hamburger span {
+      width: 22px;
+      height: 2.5px;
+      background: #fff;
+      margin: 2.5px 0;
+      transition: 0.3s;
+      border-radius: 2px;
+    }
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .nav-item {
+      position: relative;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .nav-link {
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 10px;
+      border-radius: 6px;
+      transition: background 0.22s;
+    }
+    .nav-link:hover { 
+      background: #1a2039; 
+    }
+    .dropdown {
+      display: none;
+      position: absolute;
+      left: 0;
+      top: 100%;
+      min-width: 150px;
+      max-height: 60vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 0 0 10px 10px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.18);
+      padding: 4px 0;
+    }
+    .nav-item:hover .dropdown,
+    .nav-item:focus-within .dropdown {
+      display: block;
+    }
+    .dropdown-link {
+      display: block;
+      color: #000000;
+      padding: 5px 12px;
+      text-decoration: none;
+      font-size: 0.88em;
+      transition: background 0.15s;
+    }
+    .dropdown-link:hover {
+      background: #f2f2f2;
+      color: #e21b3c;
+    }
+
+    /* MOBILE */
+    @media (max-width: 900px) {
+      .hamburger { display: flex; }
+      .nav-menu {
+        position: fixed;
+        top: 52px;
+        left: 0;
+        width: 100vw;
+        height: calc(100vh - 52px);
+        background: rgba(10,15,26,0.95);
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 0;
+        padding: 20px 0;
+        transform: translateY(-100%);
+        transition: transform 0.3s ease;
+        z-index: 1001;
+      }
+      .nav-menu.active { transform: translateY(0); }
+      .nav-item { width: 90%; text-align: center; }
+      .nav-link { display: block; padding: 15px; font-size: 1.1rem; }
+      .dropdown {
+        position: static;
+        width: 100%;
+        max-height: none;
+        background: #ffffff;
+        box-shadow: none;
+        border-radius: 0;
+      }
+    }
+
+    /* PAGE CONTENT */
+    .wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 16px 60px;
+    }
+    .page-title,
+    .section-title {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 22px;
+      position: relative;
+      display: inline-block;
+    }
+    .page-title::after,
+    .section-title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 4px;
+      width: 80px;
+      height: 3px;
+      background: #ff3b3f;
+      border-radius: 999px;
+    }
+    .intro-text {
+      margin-top: 22px;
+      margin-bottom: 36px;
+      color: #000000ff;
+      font-size: 0.98rem;
+      max-width: 900px;
+    }
+    .section-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: flex-start;
+      margin-bottom: 40px;
+    }
+    .section-text h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #ffd86a;
+      margin-bottom: 6px;
+    }
+    .section-text p {
+      font-size: 0.95rem;
+      color: #000000ff;
+      margin-bottom: 10px;
+    }
+    .section-text p:last-child { margin-bottom: 0; }
+    .section-image {
+      border-radius: 12px;
+      overflow: hidden;
+      background: transparent;
+      cursor: pointer;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.65);
+    }
+    .section-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border: none;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+    .section-image:hover img {
+      transform: scale(1.03);
+      filter: brightness(0.9);
+    }
+    .img-caption {
+      font-size: 0.8rem;
+      color: #000000ff;
+      text-align: center;
+      padding: 6px 8px 8px;
+      background: transparent;
+    }
+    .links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 24px 0;
+    }
+    .links a {
+      color: #fff;
+      background: #1a2039;
+      padding: 10px 16px;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .tips {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 28px 0;
+    }
+    .tip {
+      padding: 12px 16px;
+      background: #f8f9fa;
+      border-left: 4px solid #ff3b3f;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+    .tip::before {
+      content: "→ ";
+      color: #ff3b3f;
+      font-weight: 700;
+    }
+
+    @media (max-width: 800px) {
+      .section-block { grid-template-columns: 1fr; }
+    }
+
+    /* IMAGE MODAL */
+    .image-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      z-index: 9999;
+    }
+    .modal-image {
+      max-width: 90%;
+      max-height: 80%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.9); 
+    }
+    .modal-caption {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #ffffffff;
+      font-size: 0.95rem;
+      text-align: center;
+      max-width: 650px;
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 28px;
+      font-size: 32px;
+      color: #ffffffff;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+   <!-- NAVBAR --->
+  <nav class="navbar">
+    <a href="index.html" class="logo">F1 Guide</a>
+    <div class="nav-menu" id="navMenu">
+      <div class="nav-item">
+        <a href="#" class="nav-link">About F1</a>
+        <div class="dropdown">
+          <a href="what-is-formula1.html" class="dropdown-link">What is Formula 1</a>
+          <a href="History-of-F1.html" class="dropdown-link">History of F1</a>
+          <a href="F1-glossary.html" class="dropdown-link">F1 Glossary</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#" class="nav-link">Teams And Drivers</a>
+        <div class="dropdown">
+          <a href="2025-constructors.html" class="dropdown-link">2025 Constructors Championship</a>
+          <a href="Current-drivers.html" class="dropdown-link">Current Drivers</a>
+          <a href="Notable-past-drivers.html" class="dropdown-link">Notable Past Drivers</a>
+          <a href="Driver-academies.html" class="dropdown-link">Driver Academies</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#" class="nav-link">Cars and Technology</a>
+        <div class="dropdown">
+          <a href="Car-designs-and-innovations.html" class="dropdown-link">Car Design and Innovations</a>
+          <a href="Power-units-and-aerodynamics.html" class="dropdown-link">Power Units & Aerodynamics</a>
+          <a href="Technical-rules.html" class="dropdown-link">Technical Rules</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#" class="nav-link">Tires</a>
+        <div class="dropdown">
+          <a href="Tire-types-and-compounds.html" class="dropdown-link">Tire Types and Compounds</a>
+          <a href="Tire-rules-and-allocations.html" class="dropdown-link">Tire Rules and Allocations</a>
+          <a href="Tire-strategy.html" class="dropdown-link">Tire Strategy</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#" class="nav-link">Race and Circuits</a>
+        <div class="dropdown">
+          <a href="Race-calender.html" class="dropdown-link">Race Calendar</a>
+          <a href="GP-circuits.html" class="dropdown-link">GP Circuits</a>
+          <a href="Notable-races-and-moments.html" class="dropdown-link">Notable Races and Moments</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#" class="nav-link">How F1 Works</a>
+        <div class="dropdown">
+          <a href="Race-formats-and-scoring.html" class="dropdown-link">Race Formats and Scoring</a>
+          <a href="Qualifying-&-sprint-races.html" class="dropdown-link">Qualifying & Sprint Races</a>
+          <a href="Race-flags-and-signals.html" class="dropdown-link">Race Flags and Signals</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#" class="nav-link">Fan Zone</a>
+        <div class="dropdown">
+          <a href="How-to-watch-and-attend.html" class="dropdown-link">How to Watch and Attend</a>
+          <a href="Fan-clubs-and-experiences.html" class="dropdown-link">Fan Clubs and Experiences</a>
+          <a href="Trivia-and-fun-facts.html" class="dropdown-link">Trivia and Fun Facts</a>
+          <a href="Scrapbook.html" class="dropdown-link">Scrapbook</a>
+        </div>
+      </div>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <main class="wrapper">
+    <h1 class="page-title">How to Watch & Attend</h1>
+    <p class="intro-text">
+      Your complete guide to watching Formula 1 races from home or experiencing the thrill trackside. From TV coverage and streaming options to ticket buying and race weekend essentials.
+    </p>
+
+    <section class="section-block">
+      <div class="section-text">
+        <p><strong>TV Broadcasters:</strong> Formula 1 races are broadcast in most countries on sports channels (such as Sky Sports F1, ESPN, or your regional partner). These networks typically show all practice sessions, qualifying, and races live, often with comprehensive pre-race and post-race coverage.​</p>
+        <p><strong>Streaming Services:</strong> Many broadcasters offer live streaming through their apps and websites. For example, Sky Sports subscribers in the UK can use the Sky Sports app or NOW TV for live streaming. ESPN’s app covers the US.​</p>
+        <p><strong>Free Highlights & Recaps:</strong> If you can't watch live, race highlights are posted shortly after the finish on F1’s official website, YouTube channel, and broadcasters’ apps.​</p>
+      </div>
+      <figure class="section-image" onclick="openModal(this)">
+        <img src="https://e0.365dm.com/25/03/768x432/skysports-sky-sports-f1-team_6854048.jpg?20250312120958" alt="Sky Sports F1 coverage team">
+        <figcaption class="img-caption">Sky Sports F1 coverage team</figcaption>
+      </figure>
+    </section>
+
+    <section class="section-block">
+      <figure class="section-image" onclick="openModal(this)">
+        <img src="https://www.usatoday.com/gcdn/authoring/authoring-images/2025/03/29/USAT/82718376007-tvinset.png?width=916&height=563&fit=crop&format=pjpg&auto=webp" alt="F1 TV Pro across all devices">
+        <figcaption class="img-caption">F1 TV Pro across all devices</figcaption>
+      </figure>
+      <div class="section-text">
+        <p><strong>F1 TV Pro:</strong> The official F1 TV streaming service offers live coverage, onboard cameras, team radios, data streams, race replays, and exclusive documentaries in many regions. You can subscribe monthly or yearly through the Formula 1 website.​</p>
+        <p>Essential for both home viewers (live timing overlays) and trackside fans (venue maps and schedules).</p>
+      </div>
+    </section>
+
+    <div class="tips">
+      <div class="tip">Check your local broadcaster’s schedule for start times. Time zones can vary with each Grand Prix.​</div>
+      <div class="tip">Use the F1 Race Guide app to access session times, maps, and behind-the-scenes content.​</div>
+      <div class="tip">For a deeper experience, try following official F1 social media channels for news, analysis, and on-the-spot stories.​</div>
+    </div>
+
+    <h2 class="section-title">Attending Live Races</h2>
+
+    <section class="section-block">
+      <div class="section-text">
+        <p><strong>Buy tickets early:</strong> Tickets to popular races can sell out quickly, especially for top grandstands or hospitality areas. Purchase directly through Formula 1’s website or trusted partners.</p>
+        <p><strong>Where to sit:</strong> General admission is the most affordable but requires early arrival for the best spots. Grandstands offer reserved seating and usually better sightlines of corners or long straights.</p>
+        <p><strong>Choosing the right Circuit:</strong> Circuits vary in price, access, and atmosphere. Some circuits (like Spa or Silverstone) are famous for great trackside views and fan experiences.</p>
+      </div>
+      <figure class="section-image" onclick="openModal(this)">
+        <img src="https://gpticketstore.vshcdn.net/uploads/images/11607/f1-silverstone-tips.jpg" alt="Silverstone Grand Prix fan zone">
+        <figcaption class="img-caption">Silverstone Grand Prix fan zone</figcaption>
+      </figure>
+    </section>
+
+    <section class="section-block">
+      <figure class="section-image" onclick="openModal(this)">
+        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/25/9a/7d/9a/caption.jpg?w=1200&h=-1&s=1" alt="Spa-Francorchamps circuit">
+        <figcaption class="img-caption">Spa-Francorchamps circuit</figcaption>
+      </figure>
+      <div class="section-text">
+        <p><strong>Race Weekend Schedule:</strong> Friday Practice, Saturday Qualifying/Sprint, Sunday Grand Prix (typically 3pm local time).</p>
+        <p>Arrive early for GA seating, bring ear protection, comfortable shoes, and check weather forecasts.</p>
+      </div>
+    </section>
+
+    <div class="tips">
+      <div class="tip">Book nearby hotels or transport early, as demand surges during race weekends.</div>
+      <div class="tip">Use the circuit’s maps (available on the official app or website) for food, restrooms, and fan zone locations.​</div>
+      <div class="tip">Bring ear protection and wear comfortable clothing for weather and walking.</div>
+      <div class="tip">Walk the grounds during practice or support races to experience different viewpoints.​</div>
+    </div>
+  </main>
+
+  <!-- IMAGE MODAL -->
+  <div class="image-modal" id="imageModal" onclick="closeModal(event)">
+    <span class="modal-close" onclick="closeModal(event)">&times;</span>
+    <img class="modal-image" id="modalImg" alt="">
+    <div class="modal-caption" id="modalCaption"></div>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('navMenu').classList.toggle('active');
+    }
+
+    function openModal(card) {
+      const img = card.querySelector('img');
+      const modal = document.getElementById('imageModal');
+      const modalImg = document.getElementById('modalImg');
+      const modalCaption = document.getElementById('modalCaption');
+      modal.style.display = 'block';
+      modalImg.src = img.src;
+      modalImg.alt = img.alt;
+      modalCaption.textContent = img.alt;
+    }
+
+    function closeModal(event) {
+      event.stopPropagation();
+      document.getElementById('imageModal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
